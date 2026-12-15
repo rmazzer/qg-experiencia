@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="pt-BR" style="--a:#165643;--soft:#e2f2e9;--bg:#f5f8f6"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Compare três propostas de avaliação do período de experiência, com as visões do colaborador e do gestor. Demonstração com dados fictícios.">
+<meta property="og:title" content="Central QG · Avaliação de experiência">
+<meta property="og:description" content="Conheça as três propostas e teste o fluxo de feedback no portal do colaborador e na tela do gestor.">
+<title>Central QG · Três propostas para o período de experiência</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.44 "Inter","Segoe UI",system-ui,Arial,sans-serif;color:#172b2d;background:#eef1f3;font-synthesis:none;--edge:#dce2e6;--faded:#58666c}
+body,h1,h2,h3,h4,p,blockquote{margin:0}
+body{min-width:280px;background:#eef1f3!important;color:#172b2d!important;color-scheme:light!important}#controls,#desk,.pbody,.lbody,.panel,.line,.task,.taskgroup,dialog{color:#172b2d}#controls .topline h1{color:#172b2d}#desk{padding-bottom:96px!important}.pair .window{color:#172b2d}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;text-align:inherit;cursor:pointer;padding:0;font-weight:600;line-height:1.28}
+button:not(:disabled):hover{filter:brightness(.96);box-shadow:0 0 0 2px #45596815}
+button:active{transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:3px solid #339bf6;outline-offset:2px}
+button,summary{touch-action:manipulation}
+a,button,summary,.line,.panel,section,article,div{min-width:0}
+svg.i{width:17px;height:17px;display:inline-block;flex:none;vertical-align:middle;stroke-width:1.8}
+h1,h2,h3,h4{font-weight:700;line-height:1.18;letter-spacing:-.035em}
+h1{font-size:26px}h2{font-size:21px}h3{font-size:16px}h4{font-size:14px;letter-spacing:-.01em}
+p,span,b,small,li,em,strong,blockquote{overflow-wrap:anywhere}
+small,.sm{font-size:12px}.xs{font-size:11px}
+.muted{color:var(--faded)}.accent{color:var(--a)}.bold,b,strong{font-weight:650}
+.row,.between,.inline,.start,.end{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}.start{align-items:flex-start}.end{justify-content:flex-end}
+.inline{display:inline-flex;gap:6px}.wrap{flex-wrap:wrap}.grow{flex:1}.shrink0{flex-shrink:0}
+.stack{display:grid;align-content:start;gap:14px}.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap18{gap:18px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.upper{font-size:10.5px;letter-spacing:.115em;font-weight:750;text-transform:uppercase;line-height:1.45}
+#controls{background:#fff;border-bottom:1px solid #d7dfe2}
+.wraparea{max-width:1450px;margin:auto;padding:0 clamp(14px,3.1vw,48px)}
+.topline{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0}
+.logo{display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.09em;font-weight:850;font-size:16px;width:35px;height:35px;background:#193a36;color:#fff;border-radius:11px;flex:none;padding-right:2px}
+.topline h1{font-size:17px;letter-spacing:-.025em}
+.smallbtn,.textbutton{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:8px;font-size:12px;color:#4a5963}
+.smallbtn{border:1px solid #dce2e5;background:#fff}
+.variants{display:flex;gap:24px;align-self:stretch}
+.variants button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 3px 15px;color:#64717b;border-bottom:3px solid transparent;font-size:14px}
+.variants button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
+.variants button:hover{box-shadow:none;color:var(--a)}
+.numb{font-size:11px;border-radius:6px;background:#eef1f4;color:#586572;padding:4px 6px;font-variant-numeric:tabular-nums}
+[aria-pressed=true]>.numb{background:var(--a);color:#fff}
+.choices{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.segment{display:inline-flex;gap:2px;background:#e9edf0;border-radius:10px;padding:3px}
+.segment button{display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:8px 12px;border-radius:7px;color:#505f69;font-size:12px}
+.segment [aria-pressed=true]{background:white;color:#152a30;box-shadow:0 1px 4px #263b4b1f}
+.segment .i{width:15px;height:15px}
+#desk{padding-bottom:36px}
+.explain{padding:17px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.explain p{font-size:13px;max-width:58ch;line-height:1.5;color:#485966}
+.explain b{color:var(--a)}
+.explain .segment{background:#dde4e8;flex-shrink:0}
+.pair{display:grid;grid-template-columns: minmax(332px,.86fr) minmax(0,2fr);align-items:start;gap:clamp(14px,2vw,30px)}
+.pair[data-show=person]{display:block;max-width:415px;margin:auto}
+.pair[data-show=lead]{display:block;max-width:1110px;margin:auto}
+.pair[data-show=person] .lead,.pair[data-show=lead] .person{display:none}
+.window{border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid #1729381c;box-shadow:0 3px 5px #152b3804,0 10px 26px #152b3808;container-type:inline-size}
+.person .window{border-radius:24px}
+.cap{color:#536670;font-weight:650;font-size:12px;display:flex;justify-content:space-between;gap:10px;padding:0 3px 9px;align-items:center}
+.cap .i{width:15px}
+.portal{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:14px 18px;background:white;border-bottom:1px solid var(--edge);color:#253032}
+.portal .logo{background:var(--a);width:29px;height:29px;border-radius:8px;font-size:14px}
+.portal b{font-size:14px;letter-spacing:-.03em}
+.portal .path{color:#657375;font-size:12px;border-left:1px solid #d7e0df;padding-left:12px;line-height:20px}
+.face{width:33px;height:33px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--soft);font-size:12px;font-weight:750;color:var(--a);letter-spacing:-.02em}
+.pbody{padding:16px}.lbody{padding:clamp(14px,3.4cqw,28px)}
+.person,.lead{font-size:13px}
+.panel{border:1px solid var(--edge);border-radius:15px;background:white;padding:16px}
+.flush{padding:0;overflow:hidden}
+.soft{background:var(--soft);color:var(--a);border-radius:12px;padding:13px}
+.note{background:#f6f8f9;border:1px solid #e5eaed;border-radius:10px;padding:12px;color:#43545d}
+.action,.ghost,.link,.round{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;border-radius:9px;font-weight:650;padding:11px 15px;min-height:40px;text-align:center;vertical-align:middle}
+.action{background:var(--a);color:white}.ghost,.round{background:white;color:var(--a);border:1px solid var(--edge)}
+.link{color:var(--a);padding:6px 3px;min-height:30px;font-size:12px}
+.round{width:34px;min-height:34px;padding:4px}.full{width:100%}
+.chip{display:inline-flex;gap:5px;align-items:center;font-size:11.5px;font-weight:650;line-height:1.3;padding:5px 9px;border-radius:7px;background:var(--soft);color:var(--a)}
+.chip .i{width:14px;height:14px}
+.good{background:#e2f4ea!important;color:#166448!important}.warn{background:#fff1db!important;color:#8b4d0a!important}.low{background:#ffe7e4!important;color:#a23b36!important}.calm{background:#edf1f4!important;color:#53636b!important}
+.tile{display:grid;place-items:center;border-radius:10px;width:36px;height:36px;flex:none;background:var(--soft);color:var(--a)}
+.sep{border-top:1px solid var(--edge);margin:14px 0}
+.foot{color:#64727b;font-size:11.5px;text-align:center;margin:21px auto 0}
+.light{color:white}.softtext{opacity:.83}
+.intro{margin-bottom:18px}
+.intro h1{margin-top:5px}
+.hero{position:relative;isolation:isolate;background:#124c3c;color:#fff;padding:21px 20px 0;overflow:hidden}
+.hero h2{font-size:25px;margin:8px 0;letter-spacing:-.04em}
+.art{display:block;width:calc(100% + 40px);height:auto;margin:-10px -20px 0}
+.meter{width:100%;border-radius:20px;height:7px;background:#e6ece9;overflow:hidden;display:flex;gap:2px}
+.meter>div{border-radius:inherit;background:var(--a)}
+.hero .meter{background:#ffffff36;height:6px}.hero .meter>div{background:#ceeb92}
+.day{font-size:28px;font-weight:700;letter-spacing:-.05em;line-height:1.12}.subday{font-size:12px;letter-spacing:0;font-weight:500}
+.rail{position:relative;display:grid;gap:0}
+.mile{display:flex;position:relative;align-items:flex-start;gap:12px;padding:0 0 18px}
+.mile:last-child{padding-bottom:0}
+.mile:not(:last-child):before{content:"";position:absolute;background:var(--edge);left:13px;top:22px;bottom:-6px;width:2px}
+.mile.done:before{background:#9ecdb4}
+.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;background:var(--bg);border:1px solid var(--edge);color:#60716b}
+.dot .i{width:15px;height:15px}
+.done .dot{color:var(--a);background:var(--soft);border-color:transparent}
+.now .dot{background:var(--a);color:white;border-color:var(--a);box-shadow:0 0 0 4px var(--soft)}
+.mile .text{padding-top:3px;flex:1}
+.mile .text p{margin-top:4px;font-size:12px}
+.mile .text button{margin-top:7px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{padding:14px 15px;background:white;border-radius:12px;border:1px solid var(--edge);display:grid;gap:8px;font-size:12px;color:#4e625c}
+.kpi strong{font-size:26px;line-height:1.15;color:#183d33;letter-spacing:-.04em}
+.kpi[aria-pressed=true]{background:var(--soft);border-color:#679882;color:var(--a)}
+.kpi .i{width:19px;height:19px}
+.line{display:grid;grid-template-columns:1.5fr .84fr 1fr 20px;align-items:center;gap:10px;padding:13px 16px;width:100%;font-size:12px;border-top:1px solid #e8edec;font-weight:500}
+.line .chip{justify-self:start}
+.line.pick{background:var(--soft);box-shadow:inset 3px 0 var(--a)}
+.line .who{font-size:13px;color:#263834}
+.line.header{font-size:11px;color:#5b6e6b;font-weight:600;background:#f8faf9;padding-block:9px}
+.line .face{background:#eef2f1;color:#52645d}
+.line.pick .face{background:var(--a);color:white}
+.sectionhead{padding:15px 16px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scoreblock{display:flex;gap:14px;align-items:center}
+.ring{display:grid;place-items:center;position:relative;border-radius:50%;width:94px;aspect-ratio:1;flex:none}
+.ring b{display:grid;place-content:center;text-align:center;border-radius:50%;width:76%;height:76%;background:#fff;font-size:24px;color:#183a72;line-height:1.04;letter-spacing:-.06em}
+.ring b small{font-size:11px;letter-spacing:0;margin-top:4px;font-weight:500;color:#657592}
+.key{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%}
+.skills .panel{border-radius:12px}
+.skills .portal{background:#193664;color:white;border:0}
+.skills .portal .path{color:#dae7f9;border-color:#506992}.skills .logo{background:#fff;color:#193664}
+.skillrow{display:grid;gap:10px;align-items:center;padding:10px 14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 31px;border-top:1px solid #e8edf4}
+.skillrow .n{color:#8190a6;font-size:11px;font-variant-numeric:tabular-nums}
+.skillrow strong{font-weight:600}
+select.rating{font-size:12px;min-height:32px;padding:6px 9px;border:1px solid transparent;border-radius:8px;font-weight:650;width:100%;cursor:pointer}
+.skillrow .round{width:31px;min-height:31px;border:1px solid #e2e9f1}
+.rate0{background:#e3edff;color:#164998}.rate1{background:#def5ef;color:#126653}.rate2{background:#fff0d6;color:#884c00}.rate3{background:#ffe5e3;color:#9b3735}.rate4{background:#ebeff4;color:#566776}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;text-align:left;font-weight:600;font-size:13px;padding:12px 0}
+summary::-webkit-details-marker{display:none}
+details[open]>summary .chev{transform:rotate(180deg)}
+details+details{border-top:1px solid var(--edge)}
+details p{font-size:12px;margin-bottom:12px}
+details .chev{margin-left:auto;width:15px}
+.omit{display:none!important}
+.talk .portal{background:#283433;color:#fff;border:0}.talk .portal .path{color:#c8d6cf;border-color:#52615f}
+.talk .logo{background:#f8e6d6;color:#7f3f27}
+.talk h1,.talk h2,.quote{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.032em}
+.talk h1{font-size:29px}.talk h2{font-size:26px}
+.talk .panel{border-radius:15px}
+.warm{background:#f8dcc6;color:#5e2b1f;padding:20px;position:relative;border-radius:17px}
+.quote{font-size:21px;line-height:1.23;margin:14px 0}
+.bigquote{font-family:Georgia,serif;font-size:54px;height:26px;line-height:1;position:absolute;top:12px;right:16px;color:#b9613e}
+.task{background:white;border-radius:12px;border:1px solid var(--edge);padding:14px;display:grid;gap:10px;align-content:start}
+.task p{font-size:13px;line-height:1.42;font-weight:600}
+.task.finished{background:#f3f8f3;border-color:#d8e6db}
+.tick{width:21px;height:21px;border-radius:6px;border:1.5px solid #b2bcb9;display:grid;place-items:center;flex:none;color:#fff}
+.finished .tick{background:#246e51;border-color:#246e51}
+.task button{font-size:12px;font-weight:600}
+.taskgroup{background:#f0ede7;border-radius:14px;padding:12px;align-content:start;display:grid;gap:10px}
+.talk .meter>div{background:#2a7457}
+.prompt{background:#283433;color:#fff;padding:20px;border-radius:16px}
+.prompt .upper{color:#ffc9a4}
+.prompt button{color:#ffdebc}
+.stamp{font-size:11px;font-weight:600;color:#627174}
+.label{display:grid;gap:6px;font-size:12px;font-weight:650;color:#31474a}
+textarea,input:not([type=checkbox]),select:not(.rating){border:1px solid #cbd6d8;background:white;border-radius:9px;padding:10px;width:100%;font-weight:400;font-size:14px;min-width:0;color:#1b3137}
+textarea{resize:vertical;min-height:82px;line-height:1.5}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--a);flex:none;margin:1px 0}
+dialog{background:#fff;color:#182e30;border:0;padding:0;border-radius:20px;width:min(565px,94vw);max-width:100%;max-height:90dvh;box-shadow:0 18px 90px #05182330}
+dialog::backdrop{background:#12242977;backdrop-filter:blur(3px)}
+dialog>form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:90dvh}
+.dbody{overflow:auto;padding:20px 23px;overscroll-behavior:contain}
+.dhead,.dfoot{padding:17px 23px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dhead{border-bottom:1px solid var(--edge);flex-wrap:nowrap}.dhead h2{font-size:20px;flex:1}
+.dfoot{border-top:1px solid var(--edge);justify-content:flex-end}
+.dfoot button{flex-grow:1}
+.dbody p{font-size:13px}.dbody h3{margin-bottom:6px}
+#msg{position:fixed;z-index:15;bottom:20px;left:50%;transform:translateX(-50%);background:#152f2b;color:white;box-shadow:0 5px 30px #07221b30;border-radius:13px;padding:12px 18px;font-weight:550;max-width:94vw;width:max-content;text-align:center;pointer-events:none}
+#msg:empty{display:none}
+#err{font-size:13px;color:#a0342f;font-weight:600}
+@container(max-width:610px){
+ .line{grid-template-columns:1fr auto 16px;padding:12px;gap:6px}.line .due{display:none}
+ .portal .path,.hideSmall{display:none}.kpi{padding:12px 10px;gap:5px}.kpi strong{font-size:23px}
+ .skillrow{grid-template-columns:1fr 133px 30px;padding:10px;gap:7px}
+ .skillrow .n{display:none}.lbody{padding:14px}.intro h1{font-size:23px}.intro{align-items:start}
+}
+@container(max-width:480px){
+ .summary{grid-template-columns:1fr}.portal{padding:13px 15px}.line .who{font-size:12px}.line .face{display:none}
+ .skillrow{grid-template-columns:1fr 33px;gap:6px}.skillrow>div{grid-column:1/-1}.skillrow .n{display:inline}
+ .kpi .i{display:none}.kpi{font-size:11px}.kpi strong{font-size:21px}.panel:not(.flush){padding:13px}.sectionhead{padding:13px}
+ .rowActions>*{width:100%}.pbody{padding:13px}.taskgroup{padding:10px}.hero h2{font-size:24px}
+}
+@media(max-width:1040px){.choices{justify-content:center;gap:6px}.variants{flex:1;justify-content:space-around;gap:6px}.choices .segment{margin-bottom:7px}.explain{gap:8px}}
+@media(max-width:880px){.pair{grid-template-columns:1fr}.person{max-width:438px;width:100%;margin:auto}.lead{width:100%;max-width:760px;margin:auto}.pair[data-show=both]{gap:24px}.topline{min-height:56px}.choices{display:grid;grid-template-columns:1fr}.choices .segment button{flex:1}.explain{justify-content:center}.explain p{text-align:center}.variants button{flex:1}}
+@media(max-width:600px){.topline h1{font-size:15px}.topline small{font-size:11px}.topline{gap:6px}.topline .smallbtn span,.topline .textbutton span,.topline .textbutton.print{display:none}.topline .smallbtn{padding:8px}.variants button{flex-direction:column;font-size:12px;gap:5px;text-align:center;padding:6px 1px 10px}.variants{gap:4px}.segment button{padding:9px 7px}.explain{padding:12px 0}.explain p{font-size:12px}.wraparea{padding-inline:10px}.dhead,.dfoot,.dbody{padding:15px}.topline .logo{width:31px;height:31px}.dfoot button{font-size:12px}.segment .i{display:none}textarea,input:not([type=checkbox]),select:not(.rating){font-size:16px}.cap{padding-bottom:7px}.pbody .hero{padding:16px}.window{border-radius:14px}}
+@media(max-width:360px){.topline .logo{display:none}.cap{font-size:11px}.person .panel{padding:12px}.segment button{font-size:11px}.hero h2{font-size:22px}.dfoot{gap:5px}.action,.ghost{padding:11px 10px}.line{grid-template-columns:1fr 106px 14px}}
+@media(pointer:coarse){.action,.ghost,select.rating,.link,.smallbtn{min-height:44px}.skillrow .round{min-height:42px;width:100%}details>summary{min-height:44px}}
+@media print{
+ @page{size:A3 landscape;margin:9mm}
+ body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .wraparea{padding:0;max-width:none}.variants button:not([aria-pressed=true]),.topline .row:last-child,.segment,#msg,.foot{display:none}
+ .choices{justify-content:flex-start}.variants button{padding:5px 0}.topline{min-height:0;padding:5px 0}.explain{padding:8px 0}.explain p{max-width:none}
+ .window{box-shadow:none;overflow:visible}.pair{grid-template-columns:.86fr 2fr;gap:25px}.cap,.panel,.task,.line,.skillrow{break-inside:avoid}
+}
+</style></head>
+<body><header id="controls"><div class="wraparea"><div class="topline"><div class="row"><span class="logo">QG</span><div><h1>Avaliação de experiência</h1><small class="muted">Central QG &nbsp;·&nbsp; Protótipo com dados fictícios</small></div></div><div class="row gap6"><button type="button" class="textbutton print" data-cmd="print" aria-label="Imprimir proposta"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg><span>Imprimir proposta</span></button><button type="button" class="smallbtn" data-cmd="reset" aria-label="Reiniciar demonstração"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span>Reiniciar</span></button></div></div>
+ <div class="choices"><nav class="variants" aria-label="Propostas"><button type="button" class="" data-cmd="variant:0" aria-pressed="true"><span class="numb">01</span>Jornada</button><button type="button" class="" data-cmd="variant:1" aria-pressed="false"><span class="numb">02</span>Competências</button><button type="button" class="" data-cmd="variant:2" aria-pressed="false"><span class="numb">03</span>Combinados</button></nav><div class="segment" role="group" aria-label="Telas visíveis"><button type="button" class="" data-cmd="show:both" aria-pressed="true"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1M10 4v16"/></svg>As duas</button><button type="button" class="" data-cmd="show:person" aria-pressed="false"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg>Colaborador</button><button type="button" class="" data-cmd="show:lead" aria-pressed="false"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2 M12 18v3 M7 21h10"/></svg>Gestor</button></div></div></div></header><main class="wraparea" id="desk"><div class="explain"><p><b>Prazos e etapas.</b> Veja a próxima conversa e acompanhe quem precisa de atenção nesta semana.</p><div class="segment" role="group" aria-label="Momento da simulação"><button type="button" class="" data-cmd="before" aria-pressed="false"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M12 6v6l4 2"/></svg>Antes da conversa</button><button type="button" class="" data-cmd="after" aria-pressed="true"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Depois da conversa</button></div></div>
+ <div class="pair route" data-show="both"><section class="person" aria-label="Visão do colaborador"><div class="cap"><span class="inline"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg> Portal do colaborador</span><span>Ordenha</span></div><div class="window"><header class="portal"><div class="row"><span class="logo">QG</span><b>Colaborador</b></div><div class="row"><span class="sm bold">Lucas</span><span class="face">LS</span></div></header><div class="hero"><div class="between"><span class="upper softtext">Minha jornada</span><span class="sm">1ª etapa</span></div><h2>Olá, Lucas!</h2><div class="between"><span class="day">41 <span class="subday">de 45 dias</span></span><span class="sm softtext">5 nov a 19 dez</span></div><div class="meter mt12"><div style="width:91.11%"></div></div><svg class="art" aria-hidden="true" viewBox="0 0 400 100" fill="none">
+ <circle cx="312" cy="44" r="25" fill="#ffdc8d"/>
+ <g stroke="#b4d3ad" stroke-width="1.4" stroke-linecap="round"><path d="M238 19q5-3 9 2q3-6 9-4M213 29q3-3 7 0q2-5 6-4"/></g>
+ <path fill="#569273" d="M0 55Q65 12 146 49Q215 78 281 45Q330 19 400 41V100H0"/>
+ <path fill="#92b777" d="M0 40Q50 35 115 64Q200 88 296 57Q359 38 400 54V100H0"/>
+ <path fill="#c5d786" d="M90 94L190 62Q280 37 400 76V100H90"/>
+ <g fill="#174937"><path d="M114 62V26L136 13L158 26V63Z"/><path d="M111 27L136 10L161 27H155L136 16L117 27" fill="#f7c582"/><path d="M158 26h42l-22-14h-42z" fill="#d08353"/><path d="M158 26h40v36h-40z" fill="#397558"/><path d="M128 63V39h16v24" fill="#ffe1a4"/><path d="M167 33h9v9h-9zm14 0h9v9h-9z" fill="#f1cc83"/><rect x="82" y="18" width="25" height="46" rx="2" fill="#e1e2b2"/><path d="M80 18q14-22 29 0z" fill="#d48759"/><path d="M87 27h15m-15 9h15m-15 9h15" stroke="#9dac80" stroke-width="1.7"/></g>
+ <path d="M0 51q122-10 249 26L379 100H0" fill="#477f4c"/><path d="M0 78Q95 61 204 86l53 14H0" fill="#275e44"/>
+ <g stroke="#98b866" stroke-width="3"><path d="M211 62Q294 62 400 98M230 59Q300 57 400 86M249 55Q343 55 400 76"/></g>
+ <path d="M0 100V88Q164 58 358 100Z" fill="#164c3b"/>
+ <g fill="#173f34"><path d="M345 71V50h4v21M359 72V46h4v26M375 75V52h4v23"/><ellipse cx="347" cy="44" rx="8" ry="17"/><ellipse cx="361" cy="37" rx="9" ry="23"/><ellipse cx="377" cy="45" rx="8" ry="19"/></g>
+ <g stroke="#d7d49b" stroke-width="2.3"><path d="M32 75V60m30 13V58m27 14V57m26 15V57m25 16V58M17 65Q85 59 154 65M17 72Q85 66 154 72"/></g></svg></div>
+ <div class="pbody stack"><section class="panel"><div class="row"><span class="tile"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2M7 9h10M7 13h6"/></svg></span><div><div class="upper accent">Feedback de Márcio</div><h3 class="mt4">Como foi a primeira etapa</h3></div></div><p class="mt12">Você cumpre os horários, ajuda a equipe e procura aprender.</p>
+ <div class="soft mt12"><b>Para praticar</b><p class="mt4">Antes de sair, confira a limpeza e guarde todos os materiais nos locais marcados.</p></div><button type="button" class="link mt8" data-cmd="feedback" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Ver avaliação completa</button><div class="mt8"><div class="stack gap8"><button type="button" class="action full" data-cmd="ack" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Confirmar ciência</button><button type="button" class="ghost full" data-cmd="comment" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2M7 9h10M7 13h6"/></svg>Comentar ou pedir correção</button></div></div></section>
+ <section class="panel"><h3 class="mt4">Etapas da experiência</h3><div class="rail mt16">
+ <div class="mile done"><span class="dot"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div class="text"><div class="between gap6"><h4>Boas-vindas</h4><span class="xs muted">05 nov</span></div><p class="muted">Integração com a equipe de ordenha.</p></div></div>
+ <div class="mile done"><span class="dot"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div class="text"><div class="between gap6"><h4>Adaptação</h4><span class="xs muted">19 nov</span></div><p class="muted">Conversa sobre os primeiros turnos.</p></div></div>
+ <div class="mile done"><span class="dot"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div class="text"><div class="between gap6"><h4>Primeira avaliação</h4><span class="xs muted">15 dez</span></div><p class="muted">Feedback disponível.</p></div></div>
+ <div class="mile now"><span class="dot"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M12 6v6l4 2"/></svg></span><div class="text"><div class="between gap6"><h4>Revisão dos combinados</h4><span class="xs muted">18 dez</span></div><p class="muted">Conferir a organização com Márcio.</p></div></div>
+ <div class="mile "><span class="dot"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 22V4c6-5 8 5 15 0v11c-7 5-10-5-15 0"/></svg></span><div class="text"><div class="between gap6"><h4>Fim da etapa</h4><span class="xs muted">19 dez</span></div></div></div>
+ </div></section></div></div></section>
+ <section class="lead" aria-label="Visão do gestor"><div class="cap"><span class="inline"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2 M12 18v3 M7 21h10"/></svg> Painel do gestor</span><span class="inline"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2 M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg> Equipe de Márcio</span></div><div class="window"><header class="portal"><div class="row"><span class="logo">QG</span><b>Pessoas</b><span class="path">Equipe &nbsp; / &nbsp; Período de experiência</span></div><div class="row"><span class="sm bold">Márcio</span><span class="face">MR</span></div></header><div class="lbody stack"><div class="between wrap"><div><div class="upper accent">Hoje &nbsp; / &nbsp; 15 de dezembro</div><h1 class="mt4">Período de experiência</h1></div><button type="button" class="ghost" data-cmd="agenda" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4 M17 3v4 M3 10h18 M8 14h2 M14 14h2 M8 17h2"/></svg>Agenda da equipe</button></div>
+ <div class="kpis"><button class="kpi" data-cmd="filter:1" aria-pressed="false"><div class="between"><strong>1</strong><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M12 6v6l4 2"/></svg></div>A avaliar</button><button class="kpi" data-cmd="filter:2" aria-pressed="false"><div class="between"><strong>2</strong><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2M7 9h10M7 13h6"/></svg></div>Aguardam ciência</button><button class="kpi" data-cmd="filter:3" aria-pressed="false"><div class="between"><strong>1</strong><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div>Concluídos</button></div>
+ <section class="panel flush"><div class="between sectionhead"><h3>Minha equipe</h3><span class="muted sm">4 colaboradores</span></div>
+ <div class="line header"><span>Colaborador</span><span class="due">Conversa</span><span>Situação</span></div>
+ <button data-cmd="select:0" class="line pick" aria-pressed="true"><div class="row"><span class="face">LS</span><div><b class="who">Lucas Santos</b><div class="muted sm">Ordenha</div></div></div><span class="due">15 dez · 14:30</span><span class="chip ">Aguarda ciência</span><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button data-cmd="select:1" class="line " aria-pressed="false"><div class="row"><span class="face">NL</span><div><b class="who">Nina Lopes</b><div class="muted sm">Bezerreiro</div></div></div><span class="due">16 dez · 09:00</span><span class="chip warn">Avaliação aberta</span><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button data-cmd="select:2" class="line " aria-pressed="false"><div class="row"><span class="face">CR</span><div><b class="who">Caio Ramos</b><div class="muted sm">Alimentação</div></div></div><span class="due">14 dez · 16:00</span><span class="chip ">Aguarda ciência</span><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button data-cmd="select:3" class="line " aria-pressed="false"><div class="row"><span class="face">JM</span><div><b class="who">Júlia Mendes</b><div class="muted sm">Ordenha</div></div></div><span class="due">11 dez · 10:00</span><span class="chip good">Concluído</span><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>
+ <section class="panel"><div class="between wrap gap6"><div><h2>Lucas Santos</h2><p class="muted sm mt4">Ordenha &nbsp;·&nbsp; Dia 41 de 45 &nbsp;·&nbsp; Término em 19 dez</p></div><button type="button" class="link" data-cmd="schedule" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4 M17 3v4 M3 10h18 M8 14h2 M14 14h2 M8 17h2"/></svg>15 dez · 14:30</button></div>
+ <div class="meter mt12"><div style="width:91.11%"></div></div>
+ <div class="summary mt16"><div><div class="upper muted">Ponto conferido</div><b class="mt4 inline">Sem faltas ou atrasos</b></div><div><div class="upper muted">Treinamento</div><b class="mt4 inline">Organização da sala</b></div></div>
+ <div class="soft mt16"><div class="inline bold"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 12h.01"/></svg>Revisão em 18 dez</div><p class="mt4">Vamos revisar juntos a organização da sala no próximo turno.</p></div><div class="sep"></div><div class="between wrap gap8"><span class="chip good"><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Feedback liberado</span><button type="button" class="link" data-cmd="private" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2 M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Parecer interno</button></div><div class="mt12"><div class="row wrap rowActions gap8"><button type="button" class="ghost grow" data-cmd="review" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5l1 1 2-3M3 12l1 1 2-3M3 19l1 1 2-3"/></svg>Avaliar</button><button type="button" class="ghost grow" data-cmd="preview" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12 M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0"/></svg>Prévia</button><button type="button" class="action grow" data-cmd="follow" ><svg class="i " viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2M7 9h10M7 13h6"/></svg>Ver retorno</button></div></div></section></div></div></section></div>
+ <p class="foot">Demonstração de 15 de dezembro de 2026. Cada proposta tem sua própria simulação. Os registros ficam nesta página até você fechar ou recarregar.</p></main>
+<dialog id="dialog" aria-labelledby="dlgtitle"></dialog><div id="msg" role="status" aria-live="polite"></div>
+<noscript>Abra esta demonstração em um navegador com JavaScript para comparar as três propostas.</noscript>
+<script>
+(function(){
+
+"use strict";
+const $=id=>document.getElementById(id), panel=$('desk'), pop=$('dialog'), topBar=$('controls');
+const paths={
+user:'M20 21v-2a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+users:'M16 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M13.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7 M18 15a5 5 0 0 1 3 5v1',
+check:'M4 12l5 5L20 6', arrow:'M4 12h16M14 6l6 6-6 6',right:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',add:'M12 4v16M4 12h16',x:'M6 6l12 12M18 6 6 18',
+clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M12 6v6l4 2',date:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4 M17 3v4 M3 10h18 M8 14h2 M14 14h2 M8 17h2',
+talk:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2M7 9h10M7 13h6',
+list:'M9 5h12M9 12h12M9 19h12M3 5l1 1 2-3M3 12l1 1 2-3M3 19l1 1 2-3',
+phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2',
+pc:'M4 3h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2 M12 18v3 M7 21h10',
+both:'M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1M10 4v16',
+lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2 M8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12 M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+edit:'M14 5l5 5M4 20l5-1L21 7l-4-4L5 15z',reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+star:'M12 2l3 6.6 7 .9-5 5 1.3 7L12 18l-6.3 3.5 1.3-7-5-5 7-.9z',
+flag:'M5 22V4c6-5 8 5 15 0v11c-7 5-10-5-15 0',
+target:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 12h.01',
+print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1',
+leaf:'M21 3C16 7 3 2 4 14a7 7 0 0 0 7 6C21 19 21 9 21 3M3 22l12-12',
+book:'M12 6C8 3 5 4 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3 0-6-1-10 2v15',
+};
+const ic=n=>n?`<svg class="i ${n==='down'?'chev':''}" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${paths[n]}"/></svg>`:'';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(cmd,label,icon='',cls='ghost',extra='')=>`<button type="button" class="${cls}" data-cmd="${cmd}" ${extra}>${ic(icon)}${label}</button>`;
+const tag=(t,c='',i='')=>`<span class="chip ${c}">${ic(i)}${t}</span>`;
+const seg=(a,b,c,sel)=>btn(a,b,c,'',`aria-pressed="${sel}"`);
+const face=(s)=>`<span class="face">${s}</span>`;
+const hr='<div class="sep"></div>';
+const profile=(who,sub,letters)=>`<div class="row">${face(letters)}<div><b>${esc(who)}</b><div class="muted sm">${esc(sub)}</div></div></div>`;
+const criteria=[
+ ['Assiduidade e pontualidade','Chegar no horário e comunicar imprevistos ao responsável.','Cumpriu os horários previstos na escala.'],
+ ['Disciplina e segurança','Usar os itens de proteção e cumprir as rotinas de segurança.','Usou os equipamentos de proteção durante os turnos observados.'],
+ ['Relacionamento com a equipe','Passar as informações do turno e tratar os colegas com respeito.','Ajudou um colega na troca de turno e explicou as pendências.'],
+ ['Interesse em aprender','Tirar dúvidas e praticar o que foi demonstrado.','Pediu para repetir a rotina de conferência até conseguir fazê-la sozinho.'],
+ ['Qualidade do trabalho','Executar a rotina completa e conferir o resultado.','Em dois turnos, precisou de ajuda na conferência final.'],
+ ['Cuidado com animais e equipamentos','Conduzir os animais com calma e avisar sobre problemas nos equipamentos.','Manteve o manejo tranquilo na entrada da ordenha.'],
+ ['Cumprimento de orientações','Aplicar os procedimentos combinados com o líder.','Seguiu a sequência definida para a troca de turno.'],
+ ['Iniciativa','Identificar o próximo passo e pedir orientação em caso de dúvida.','Em dois encerramentos, aguardou o pedido do líder para conferir o material.'],
+ ['Organização e higiene','Guardar os materiais e conferir a limpeza ao fim do turno.','Nos dias 12 e 14, ficaram materiais fora do lugar no fim da ordenha.'],
+ ['Adaptação à rotina','Conhecer os horários, as regras da fazenda e a divisão de tarefas.','Já faz a troca de turno com a equipe sem precisar de lembretes.']
+];
+const levels=['Ótimo','Bom','Regular','Insatisfatório','Não observado'];
+const palette=['#285fbd','#319b86','#e4a342','#cf5852','#a5b1c1'];
+const variants=[
+ ['Jornada','Prazos e etapas','Veja a próxima conversa e acompanhe quem precisa de atenção nesta semana.','#165643','#e2f2e9','#f5f8f6','route'],
+ ['Competências','Avaliação por critério','Explore os dez critérios, veja exemplos e ajuste a ficha antes de liberar o feedback.','#2354ae','#e6efff','#f5f7fc','skills'],
+ ['Combinados','Conversa e plano de ação','Divida as tarefas entre líder e colaborador e acompanhe o que cada um concluiu.','#974322','#fae8d9','#fbfaf6','talk']
+];
+function fresh(){
+ const published={rates:[0,1,0,0,2,1,1,2,3,1],notes:criteria.map(x=>x[2]),strength:'Você cumpre os horários, ajuda a equipe e procura aprender.',improve:'Antes de sair, confira a limpeza e guarde todos os materiais nos locais marcados.',action:'Vamos revisar juntos a organização da sala no próximo turno.'};
+ return {pub:published,draft:JSON.parse(JSON.stringify(published)),dirty:false,ack:false,comment:'',reply:'Tenho dúvida sobre onde guardar as peças depois da limpeza.',ask:'',time:'14:30',date:'2026-12-15',place:'Sala de apoio da ordenha',filter:0,chosen:0,cat:0,view:0,privateText:'',rec:'A definir',tasks:[
+ {title:'Demonstrar onde guardar cada material',owner:1,date:'2026-12-15',done:true},
+ {title:'Usar a lista de conferência no fim de cada turno',owner:0,date:'2026-12-17',done:false},
+ {title:'Separar etiquetas para identificar os locais de guarda',owner:1,date:'2026-12-16',done:false},
+ {title:'Revisar a organização da sala com o líder',owner:0,date:'2026-12-18',done:false}
+ ]};
+}
+let idx=0,show='both',after=true,states=[fresh(),fresh(),fresh()],s=states[0],timer;
+const dateLabel=d=>{let [,m,day]=d.split('-');return day+' '+['','jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+m]};
+const meet=()=>`${dateLabel(s.date)} · ${esc(s.time)}`;
+const levelsTag=j=>tag(levels[j],'rate'+j);
+const pend=a=>a.filter(t=>!t.done).length;
+function toast(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',3500)}
+function portal(employee){
+ return `<header class="portal"><div class="row"><span class="logo">QG</span><b>${employee?'Colaborador':'Pessoas'}</b>${employee?'':`<span class="path">Equipe &nbsp; / &nbsp; Período de experiência</span>`}</div><div class="row"><span class="sm bold">${employee?'Lucas':'Márcio'}</span>${face(employee?'LS':'MR')}</div></header>`;
+}
+function visibility(){
+ return `<div class="between wrap gap8">${after?tag(s.ack?'Ciência registrada':'Feedback liberado','good','check'):tag('Rascunho interno','warn','lock')}${s.dirty&&after?tag('Alterações internas','warn','edit'):''}${btn('private','Parecer interno','lock','link')}</div>`;
+}
+function toolsRow(full=true){
+ return `<div class="row wrap rowActions gap8">${full?btn('review','Avaliar','list','ghost grow'):''}${btn('preview','Prévia','eye','ghost grow')}${after&&!s.dirty?btn('follow','Ver retorno','talk','action grow'):btn('publish',after?'Liberar revisão':'Registrar conversa','check','action grow')}</div>`;
+}
+function employeeActions(){
+ return `<div class="stack gap8">${after?`${s.ack?`<div class="soft row">${ic('check')}<div><b>Ciência registrada</b><p class="sm mt4">Você ainda pode comentar ou pedir uma correção.</p></div></div>`:btn('ack','Confirmar ciência','check','action full')}${btn('comment',s.comment?'Ver meu comentário':'Comentar ou pedir correção','talk','ghost full')}`:btn('prepare',s.ask?'Editar minha pergunta':'Preparar minha pergunta','talk','action full')}</div>`;
+}
+function render(){
+ s=states[idx];
+ const v=variants[idx],attrs={'--a':v[3],'--soft':v[4],'--bg':v[5]};
+ for(const k in attrs)document.documentElement.style.setProperty(k,attrs[k]);
+ topBar.innerHTML=`<div class="wraparea"><div class="topline"><div class="row"><span class="logo">QG</span><div><h1>Avaliação de experiência</h1><small class="muted">Central QG &nbsp;·&nbsp; Protótipo com dados fictícios</small></div></div><div class="row gap6">${btn('print','<span>Imprimir proposta</span>','print','textbutton print','aria-label="Imprimir proposta"')}${btn('reset','<span>Reiniciar</span>','reset','smallbtn','aria-label="Reiniciar demonstração"')}</div></div>
+ <div class="choices"><nav class="variants" aria-label="Propostas">${variants.map((v,i)=>seg('variant:'+i,`<span class="numb">0${i+1}</span>${v[0]}`,'',idx===i)).join('')}</nav><div class="segment" role="group" aria-label="Telas visíveis">${seg('show:both','As duas','both',show==='both')}${seg('show:person','Colaborador','phone',show==='person')}${seg('show:lead','Gestor','pc',show==='lead')}</div></div></div>`;
+ panel.innerHTML=`<div class="explain"><p><b>${v[1]}.</b> ${v[2]}</p><div class="segment" role="group" aria-label="Momento da simulação">${seg('before','Antes da conversa','clock',!after)}${seg('after','Depois da conversa','check',after)}</div></div>
+ <div class="pair ${v[6]}" data-show="${show}"><section class="person" aria-label="Visão do colaborador"><div class="cap"><span class="inline">${ic('phone')} Portal do colaborador</span><span>Ordenha</span></div><div class="window">${portal(true)}${[journey,skills,talk][idx](true)}</div></section>
+ <section class="lead" aria-label="Visão do gestor"><div class="cap"><span class="inline">${ic('pc')} Painel do gestor</span><span class="inline">${ic('lock')} Equipe de Márcio</span></div><div class="window">${portal(false)}${[journey,skills,talk][idx](false)}</div></section></div>
+ <p class="foot">Demonstração de 15 de dezembro de 2026. Cada proposta tem sua própria simulação. Os registros ficam nesta página até você fechar ou recarregar.</p>`;
+}
+function farm(){
+ return `<svg class="art" aria-hidden="true" viewBox="0 0 400 100" fill="none">
+ <circle cx="312" cy="44" r="25" fill="#ffdc8d"/>
+ <g stroke="#b4d3ad" stroke-width="1.4" stroke-linecap="round"><path d="M238 19q5-3 9 2q3-6 9-4M213 29q3-3 7 0q2-5 6-4"/></g>
+ <path fill="#569273" d="M0 55Q65 12 146 49Q215 78 281 45Q330 19 400 41V100H0"/>
+ <path fill="#92b777" d="M0 40Q50 35 115 64Q200 88 296 57Q359 38 400 54V100H0"/>
+ <path fill="#c5d786" d="M90 94L190 62Q280 37 400 76V100H90"/>
+ <g fill="#174937"><path d="M114 62V26L136 13L158 26V63Z"/><path d="M111 27L136 10L161 27H155L136 16L117 27" fill="#f7c582"/><path d="M158 26h42l-22-14h-42z" fill="#d08353"/><path d="M158 26h40v36h-40z" fill="#397558"/><path d="M128 63V39h16v24" fill="#ffe1a4"/><path d="M167 33h9v9h-9zm14 0h9v9h-9z" fill="#f1cc83"/><rect x="82" y="18" width="25" height="46" rx="2" fill="#e1e2b2"/><path d="M80 18q14-22 29 0z" fill="#d48759"/><path d="M87 27h15m-15 9h15m-15 9h15" stroke="#9dac80" stroke-width="1.7"/></g>
+ <path d="M0 51q122-10 249 26L379 100H0" fill="#477f4c"/><path d="M0 78Q95 61 204 86l53 14H0" fill="#275e44"/>
+ <g stroke="#98b866" stroke-width="3"><path d="M211 62Q294 62 400 98M230 59Q300 57 400 86M249 55Q343 55 400 76"/></g>
+ <path d="M0 100V88Q164 58 358 100Z" fill="#164c3b"/>
+ <g fill="#173f34"><path d="M345 71V50h4v21M359 72V46h4v26M375 75V52h4v23"/><ellipse cx="347" cy="44" rx="8" ry="17"/><ellipse cx="361" cy="37" rx="9" ry="23"/><ellipse cx="377" cy="45" rx="8" ry="19"/></g>
+ <g stroke="#d7d49b" stroke-width="2.3"><path d="M32 75V60m30 13V58m27 14V57m26 15V57m25 16V58M17 65Q85 59 154 65M17 72Q85 66 154 72"/></g></svg>`;
+}
+
+
+function roster(){
+ return [
+ ['Lucas Santos','Ordenha','LS',after?(s.ack?2:1):0,meet(),after?(s.ack?'Concluído':'Aguarda ciência'):(s.date==='2026-12-15'?'Conversa hoje':'Agendada'),'Primeira etapa · 45 dias'],
+ ['Nina Lopes','Bezerreiro','NL',0,'16 dez · 09:00','Avaliação aberta','Primeira etapa · 45 dias'],
+ ['Caio Ramos','Alimentação','CR',1,'14 dez · 16:00','Aguarda ciência','Segunda etapa · 90 dias'],
+ ['Júlia Mendes','Ordenha','JM',2,'11 dez · 10:00','Concluído','Primeira etapa · 45 dias']
+ ];
+}
+function journey(emp){
+ if(emp){
+ const step=(state,icon,title,date,desc,action='')=>`<div class="mile ${state}"><span class="dot">${ic(icon)}</span><div class="text"><div class="between gap6"><h4>${title}</h4><span class="xs muted">${date}</span></div>${desc?`<p class="muted">${desc}</p>`:''}${action}</div></div>`;
+ return `<div class="hero"><div class="between"><span class="upper softtext">Minha jornada</span><span class="sm">1ª etapa</span></div><h2>Olá, Lucas!</h2><div class="between"><span class="day">41 <span class="subday">de 45 dias</span></span><span class="sm softtext">5 nov a 19 dez</span></div><div class="meter mt12"><div style="width:91.11%"></div></div>${farm()}</div>
+ <div class="pbody stack"><section class="panel"><div class="row"><span class="tile">${ic(after?'talk':'date')}</span><div><div class="upper accent">${after?'Feedback de Márcio':'Sua próxima conversa'}</div><h3 class="mt4">${after?'Como foi a primeira etapa':meet()}</h3></div></div><p class="mt12">${after?esc(s.pub.strength):esc(s.place)+'. Leve suas dúvidas sobre a rotina.'}</p>
+ ${after?`<div class="soft mt12"><b>Para praticar</b><p class="mt4">${esc(s.pub.improve)}</p></div>${btn('feedback','Ver avaliação completa','arrow','link mt8')}`:btn('criteria','O que será avaliado','list','link mt8')}<div class="mt8">${employeeActions()}</div></section>
+ <section class="panel"><h3 class="mt4">Etapas da experiência</h3><div class="rail mt16">
+ ${step('done','check','Boas-vindas','05 nov','Integração com a equipe de ordenha.')}
+ ${step('done','check','Adaptação','19 nov','Conversa sobre os primeiros turnos.')}
+ ${step(after?'done':'now',after?'check':'talk','Primeira avaliação',dateLabel(s.date),after?'Feedback disponível.':esc(s.time)+' · '+esc(s.place))}
+ ${step(after?'now':'','clock','Revisão dos combinados','18 dez',after?'Conferir a organização com Márcio.':'')}
+ ${step('','flag','Fim da etapa','19 dez','')}
+ </div></section></div>`;
+ }
+ const people=roster(),fs=[0,1,2],selected=people[s.chosen],keep=p=>!s.filter||p[3]===s.filter-1;
+ return `<div class="lbody stack"><div class="between wrap"><div><div class="upper accent">Hoje &nbsp; / &nbsp; 15 de dezembro</div><h1 class="mt4">Período de experiência</h1></div>${btn('agenda','Agenda da equipe','date')}</div>
+ <div class="kpis">${fs.map(i=>`<button class="kpi" data-cmd="filter:${i+1}" aria-pressed="${s.filter===i+1}"><div class="between"><strong>${people.filter(p=>p[3]===i).length}</strong>${ic(['clock','talk','check'][i])}</div>${['A avaliar','Aguardam ciência','Concluídos'][i]}</button>`).join('')}</div>
+ <section class="panel flush"><div class="between sectionhead"><h3>Minha equipe</h3>${s.filter?btn('filter:0','Ver todos','x','link'):'<span class="muted sm">4 colaboradores</span>'}</div>
+ <div class="line header"><span>Colaborador</span><span class="due">Conversa</span><span>Situação</span></div>
+ ${people.map((p,i)=>keep(p)?`<button data-cmd="select:${i}" class="line ${i===s.chosen?'pick':''}" aria-pressed="${i===s.chosen}"><div class="row">${face(p[2])}<div><b class="who">${p[0]}</b><div class="muted sm">${p[1]}</div></div></div><span class="due">${p[4]}</span>${tag(p[5],['warn','','good'][p[3]])}${ic('right')}</button>`:'').join('')}</section>
+ ${s.chosen===0?`<section class="panel"><div class="between wrap gap6"><div><h2>Lucas Santos</h2><p class="muted sm mt4">Ordenha &nbsp;·&nbsp; Dia 41 de 45 &nbsp;·&nbsp; Término em 19 dez</p></div>${btn('schedule',meet(),'date','link')}</div>
+ <div class="meter mt12"><div style="width:91.11%"></div></div>
+ <div class="summary mt16"><div><div class="upper muted">Ponto conferido</div><b class="mt4 inline">Sem faltas ou atrasos</b></div><div><div class="upper muted">Treinamento</div><b class="mt4 inline">Organização da sala</b></div></div>
+ <div class="soft mt16"><div class="inline bold">${ic(after?'target':'talk')}${after?'Revisão em 18 dez':'Para a conversa com Lucas'}</div><p class="mt4">${after?esc(s.pub.action):esc(s.ask||s.reply)}</p></div>${hr}${visibility()}<div class="mt12">${toolsRow()}</div></section>`:
+ `<section class="panel">${profile(selected[0],selected[6],selected[2])}<p class="mt12">${['Avaliação aberta. Conferir o treinamento e os registros de ponto antes da conversa.','A conversa foi registrada. O feedback está disponível no portal individual.','O colaborador confirmou o recebimento do feedback.'][selected[3]]}</p><div class="between wrap mt16">${tag(selected[4],'calm','date')}${btn('filter:0','Voltar ao caso de Lucas','arrow','link')}</div></section>`}</div>`;
+}
+function critDetail(i,data){
+ return `<details><summary>${data?levelsTag(data.rates[i]):`<span class="muted xs">${String(i+1).padStart(2,'0')}</span>`}<span class="grow">${criteria[i][0]}</span>${ic('down')}</summary>
+ <p class="muted">${criteria[i][1]}</p>${data&&data.notes[i]?`<p><b>Na prática</b> · ${esc(data.notes[i])}</p>`:''}</details>`;
+}
+const count=(data,v)=>data.rates.filter(r=>r===v).length;
+function distribution(d){
+ let prev=0;
+ const arr=palette.map((c,i)=>{const start=prev;prev+=count(d,i)*10;return `${c} ${start}% ${prev}%`});
+ return `<div class="scoreblock"><div class="ring" style="background:conic-gradient(${arr.join(',')})" aria-hidden="true"><b>${10-count(d,4)}<small>de 10</small></b></div><div class="stack gap4 grow">${levels.map((l,i)=>count(d,i)?`<div class="between sm"><span class="inline"><i class="key" style="background:${palette[i]}"></i>${l}</span><b>${count(d,i)}</b></div>`:'').join('')}</div></div>`;
+}
+function rateSelect(i,d){
+ return `<select aria-label="${criteria[i][0]}" class="rating rate${d.rates[i]}" data-rate="${i}">${levels.map((l,k)=>`<option value="${k}" ${d.rates[i]===k?'selected':''}>${l}</option>`).join('')}</select>`;
+}
+function skills(emp){
+ if(emp){
+ const d=after?s.pub:null,showInGroup=(i,k)=>d?(k===0?d.rates[i]===0:k===1?[2,3].includes(d.rates[i]):[1,4].includes(d.rates[i])):true;
+ return `<div class="pbody stack"><div><div class="upper accent">Meu desenvolvimento</div><h2 class="mt8">Minhas competências</h2><p class="muted mt4">1ª avaliação &nbsp;·&nbsp; Ordenha &nbsp;·&nbsp; ${meet()}</p></div>
+ <section class="panel">${after?`<div class="between"><h3>Critérios observados</h3>${tag('1ª etapa')}</div><div class="mt16">${distribution(d)}</div>`:`<div class="row"><span class="tile">${ic('book')}</span><h3>O que se espera de mim?</h3></div><p class="mt12">Abra um critério para ver como ele se aplica ao seu turno. Os resultados serão liberados após a conversa com Márcio.</p>`}</section>
+ ${after?`<div class="soft"><b class="inline">${ic('target')} Meu próximo passo</b><p class="mt4">${esc(d.improve)}</p></div>`:''}
+ ${(after?['Pontos fortes','Para desenvolver','Outros critérios']:['Os dez critérios']).map((label,k)=>{let entries=criteria.map((c,i)=>showInGroup(i,k)?critDetail(i,d):'').join('');return entries?`<section class="panel"><h3 class="mt4">${label}</h3><div class="mt4">${entries}</div></section>`:''}).join('')}
+ ${employeeActions()}</div>`;
+ }
+ const d=s.draft;
+ return `<div class="lbody stack"><div class="between wrap"><div><div class="upper accent">Ficha individual &nbsp; / &nbsp; 1ª etapa</div><h1 class="mt4">Lucas Santos</h1><p class="muted mt4">Ordenha &nbsp;·&nbsp; Admissão em 05 nov &nbsp;·&nbsp; Até 19 dez</p></div>${btn('feedbackEdit','Editar devolutiva','edit')}</div>
+ <div class="panel"><div class="between wrap gap8">${tag((10-count(d,4))+' de 10 observados','','list')}${tag('Ponto conferido','good','check')}${btn('training','Treinamentos','book','link')}</div>
+ <div class="meter mt12" style="height:9px">${palette.map((c,i)=>count(d,i)?`<div style="background:${c};width:${count(d,i)*10}%"></div>`:'').join('')}</div>
+ <div class="row wrap mt12 gap8 sm">${levels.map((x,i)=>count(d,i)?`<span class="inline"><i class="key" style="background:${palette[i]}"></i>${x} · ${count(d,i)}</span>`:'').join('')}</div></div>
+ <section class="panel flush"><div class="between sectionhead wrap"><h3>Critérios da avaliação</h3><div class="segment" role="group" aria-label="Filtro de critérios">${seg('cat:0','Todos','',''+s.cat==='0')}${seg('cat:1','A desenvolver','',s.cat===1)}</div></div>
+ ${criteria.map((c,i)=>s.cat&&![2,3].includes(d.rates[i])?'':`<div class="skillrow"><div class="row"><span class="n">${String(i+1).padStart(2,'0')}</span><strong>${c[0]}</strong></div>${rateSelect(i,d)}${btn('example:'+i,'',d.notes[i]?'talk':'add','round'+(d.notes[i]?' rate0':''),`aria-label="Exemplo de ${c[0]}" title="Registrar exemplo"`)}</div>`).join('')}
+ ${s.cat&&!d.rates.some(x=>x===2||x===3)?'<p class="sectionhead muted">Sem itens para desenvolver nesta ficha.</p>':''}
+ <p class="note sm" style="border:0;border-radius:0">Use o balão para registrar exemplos. Regular e Insatisfatório exigem uma observação. As alterações ficam em rascunho até a liberação.</p></section>
+ <div class="panel">${visibility()}<div class="mt12">${toolsRow(false)}</div></div></div>`;
+}
+function tasks(emp){
+ const group=owner=>s.tasks.map((t,i)=>{
+ if(t.owner!==owner)return '';
+ const act=after&&owner===(emp?0:1);
+ return `<article class="task ${after&&t.done?'finished':''}"><div class="between wrap gap4"><span class="stamp inline">${ic('date')}${dateLabel(t.date)}</span>${!after?tag('Proposto','calm'):t.done?tag('Feito','good','check'):tag('Pendente','warn')}</div><p>${esc(t.title)}</p>
+ ${act?btn('task:'+i,`<span class="tick">${t.done?ic('check'):''}</span>${t.done?'Desfazer conclusão':'Marcar como feito'}`,'','link',`aria-pressed="${t.done}"`):`<span class="stamp inline">${ic('user')}${owner?'Márcio':'Lucas'}</span>`}</article>`;
+ }).join('');
+ return `<div class="${emp?'stack':'summary'}">${[0,1].map(k=>`<div class="taskgroup"><div class="between"><h4>${emp?['Meus compromissos','Apoio de Márcio'][k]:['Lucas · Colaborador','Márcio · Líder'][k]}</h4><span class="xs muted">${after?s.tasks.filter(t=>t.owner===k&&t.done).length+'/':''}${s.tasks.filter(t=>t.owner===k).length}</span></div>${group(k)}</div>`).join('')}</div>`;
+}
+function talk(emp){
+ let n=s.tasks.length,f=n-pend(s.tasks);
+ if(emp)return `<div class="pbody stack"><div><div class="upper accent">Meu desenvolvimento</div><h2 class="mt8">${after?'Nossos combinados':'Vamos conversar?'}</h2></div>
+ <div class="warm"><span class="bigquote">“</span><div class="upper">${after?'Márcio · Seu líder':'Pergunta de Márcio'}</div>
+ <blockquote class="quote">${after?esc(s.pub.strength):'Que parte da rotina ainda gera dúvida?'}</blockquote>
+ ${after?`<p>${esc(s.pub.improve)}</p>${btn('feedback','Ler feedback completo','arrow','link mt12')}`:`<p class="sm">${meet()} · ${esc(s.place)}</p>`}</div>
+ ${after?`<section class="panel"><div class="between"><b>${f===n?'Plano concluído':'Plano em andamento'}</b><b class="accent">${f} de ${n}</b></div><div class="meter mt12"><div style="width:${100*f/n}%"></div></div><p class="mt12 sm muted">Revisão em 18 dez com Márcio.</p></section>${tasks(true)}${employeeActions()}`:
+ `<div class="panel"><h3>Minha resposta para Márcio</h3><p class="mt12">${esc(s.reply)}</p>${btn('reply','Editar resposta','edit','link mt8')}</div>${btn('criteria','Ver os critérios','list','ghost full')}${employeeActions()}`}</div>`;
+ return `<div class="lbody stack"><div class="between wrap"><div><div class="upper accent">Conversa individual &nbsp; / &nbsp; Ordenha</div><h1 class="mt4">${after?'Plano de Lucas':'Conversa com Lucas'}</h1><p class="mt4 muted">1ª etapa · ${meet()} · ${esc(s.place)}</p></div>${btn('schedule','Ver horário','date')}</div>
+ <div class="prompt"><div class="between wrap"><span class="upper">A voz do colaborador</span><span class="sm softtext">Lucas Santos</span></div><blockquote class="quote">“${esc(s.reply)}”</blockquote>
+ ${s.ask?`<p class="sm">Pergunta de Lucas · ${esc(s.ask)}</p>`:''}${btn('guide','Abrir roteiro da conversa','arrow','link')}</div>
+ <section class="panel"><div class="between wrap"><h3>Devolutiva de Márcio</h3>${btn('feedbackEdit','Editar texto','edit','link')}</div>
+ <div class="summary mt12"><div><span class="inline accent bold">${ic('star')} Manter</span><p class="mt4">${esc(s.draft.strength)}</p></div><div><span class="inline accent bold">${ic('target')} Melhorar</span><p class="mt4">${esc(s.draft.improve)}</p></div></div></section>
+ <div class="between wrap gap6"><div><h3>Quem faz o quê</h3><p class="muted sm mt4">${after?(f===n?'Plano concluído':f+' de '+n+' concluídos'):'Plano proposto'} · Revisão em 18 dez</p></div>${btn('add','Novo combinado','add','action')}</div>
+ ${tasks(false)}
+ <div class="panel">${visibility()}<div class="mt12">${toolsRow()}</div></div></div>`;
+}
+
+
+ function area(name,title,value,required=false){return `<label class="label">${title}<textarea name="${name}" maxlength="500" ${required?'required':''}>${esc(value)}</textarea></label>`}
+ function field(name,title,value,type='text',extra=''){return `<label class="label">${title}<input type="${type}" name="${name}" value="${esc(value)}" ${extra} required></label>`}
+ function choice(name,title,items,chosen){return `<label class="label">${title}<select name="${name}">${items.map(t=>`<option ${chosen===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
+ function modal(title,html,label='',save=null){
+  pop.innerHTML=`<form id="dialogform"><header class="dhead"><h2 id="dlgtitle">${title}</h2>${btn('close','','x','round','aria-label="Fechar"')}</header><div class="dbody"><div class="stack">${html}<div role="alert" id="err"></div></div></div><footer class="dfoot">${btn('close',label?'Cancelar':'Fechar','','ghost')}${label?`<button class="action" type="submit">${label}</button>`:''}</footer></form>`;
+  if(!pop.open)pop.showModal();
+  const form=$('dialogform');
+  form.onsubmit=e=>{
+   e.preventDefault();
+   if(!save)return;
+   const data=Object.fromEntries(new FormData(form).entries());
+   for(const fld of form.querySelectorAll('input[required],textarea[required]')){
+    if(!String(fld.value).trim()){$('err').textContent='Preencha todos os campos obrigatórios.';fld.focus();return}
+   }
+   for(const k in data) data[k]=data[k].trim();
+   const result=save(data,form);
+   if(!result)return;
+   pop.close();render();toast(result);
+  };
+ }
+ function feedbackCard(data){
+  return `<div class="soft"><span class="upper">Lucas Santos · Ordenha</span><h3 class="mt8">Avaliação da primeira etapa</h3><p class="mt4">Márcio · ${meet()}</p></div>
+  <div><h3>O que manter</h3><p>${esc(data.strength)}</p></div><div><h3>O que melhorar</h3><p>${esc(data.improve)}</p></div>
+  <div class="note"><b>Apoio do líder</b><p class="mt4">${esc(data.action)}</p></div>
+  <section><h3>Combinados até 18 dez</h3>${s.tasks.map(t=>`<p class="mt8"><b>${t.owner?'Márcio':'Lucas'} · ${dateLabel(t.date)}</b> &nbsp; ${esc(t.title)}</p>`).join('')}</section>
+  <section><h3>Critérios da experiência</h3>${criteria.map((_,i)=>critDetail(i,data)).join('')}</section>`;
+ }
+ function valid(){
+  return s.draft.rates.findIndex((r,i)=>(r===2||r===3)&&!s.draft.notes[i].trim());
+ }
+ function validation(){
+  let i=valid();
+  if(i<0)return true;
+  modal('Falta um exemplo',`<p>Para liberar a avaliação, registre um fato observado em <b>${criteria[i][0]}</b>.</p>${btn('example:'+i,'Registrar exemplo','edit','action')}`);
+  return false;
+ }
+ function feedbackEdit(){
+  modal('Devolutiva para Lucas',`<div class="note row">${ic('eye')} Conteúdo visível ao colaborador após a liberação.</div>
+   ${area('strength','Pontos fortes',s.draft.strength,true)}${area('improve','O que melhorar',s.draft.improve,true)}${area('action','Que apoio o líder vai oferecer?',s.draft.action,true)}`,
+   'Salvar rascunho',d=>{Object.assign(s.draft,d);s.dirty=true;return 'Devolutiva salva para revisão.'});
+ }
+ function handle(command){
+  const [cmd,part]=command.split(':'),n=Number(part);
+  switch(cmd){
+  case 'close':pop.close();return;
+  case 'variant':idx=n;break;
+  case 'show':show=part;break;
+  case 'before':after=false;s.filter=0;s.chosen=0;break;
+  case 'after':after=true;s.filter=0;s.chosen=0;break;
+  case 'print':window.print();return;
+  case 'reset':modal('Reiniciar esta proposta?',`<p>Os dados originais de <b>${variants[idx][0]}</b> serão restaurados. As outras duas simulações continuarão como estão.</p>`,'Reiniciar',()=>{states[idx]=fresh();after=true;return 'Proposta restaurada.'});return;
+  case 'cat':s.cat=n;break;
+  case 'filter':s.filter=s.filter===n?0:n;s.chosen=s.filter?roster().findIndex(p=>p[3]===s.filter-1):0;break;
+  case 'select':s.chosen=n;break;
+  case 'agenda':modal('Agenda da equipe',`<p class="muted">Conversas de dezembro de 2026</p>${roster().slice().sort((a,b)=>a[4].localeCompare(b[4])).map(p=>`<div class="between gap6 wrap panel">${profile(p[0],p[1],p[2])}${tag(p[4],'calm','clock')}</div>`).join('')}${btn('schedule','Horário de Lucas','date','ghost')}`);return;
+  case 'schedule':
+   if(after){modal('Conversa registrada',`<div class="soft stack gap6"><h3>Lucas Santos e Márcio</h3><p>${meet()} · ${esc(s.place)}</p></div><p>Próximo encontro em <b>18 dez</b> para revisar os combinados.</p><p class="sm muted">Escolha “Antes da conversa” na demonstração para testar o agendamento.</p>`);return}
+   modal('Agendar conversa',`<p>Lucas Santos · Ordenha · Primeira etapa até 19 dez</p><div class="summary">${field('date','Dia da conversa',s.date,'date','min="2026-12-15" max="2026-12-17"')}${field('time','Horário',s.time,'time')}</div>${field('place','Local',s.place,'text','maxlength="70"')}<p class="muted sm">O horário aparece no portal de Lucas. A demonstração não envia avisos.</p>`,'Confirmar horário',d=>{Object.assign(s,d);s.tasks.filter(t=>t.date<s.date).forEach(t=>{t.date=s.date;t.done=false});return 'Horário atualizado nos dois painéis.'});return;
+  case 'criteria':modal('O que será avaliado',`<p>Estas são as expectativas para sua função na ordenha. Toque em cada item para ver um exemplo.</p><div>${criteria.map((_,i)=>critDetail(i,null)).join('')}</div>`);return;
+  case 'prepare':modal('Minha pergunta',`<p>Márcio verá esta pergunta para preparar a conversa.</p>${area('ask','O que você quer conversar com ele?',s.ask,true)}`,'Salvar pergunta',d=>{s.ask=d.ask;return 'Pergunta incluída na conversa com Márcio.'});return;
+  case 'reply':modal('Minha resposta',area('reply','Que parte da rotina ainda gera dúvida?',s.reply,true),'Compartilhar com Márcio',d=>{s.reply=d.reply;return 'Resposta atualizada nos dois painéis.'});return;
+  case 'feedback':if(after)modal('Meu feedback',feedbackCard(s.pub));return;
+  case 'preview':modal('Prévia do colaborador',`<div class="note row">${ic('eye')} Esta é a versão que aparecerá após a liberação.</div>`+feedbackCard(s.draft));return;
+  case 'ack':if(!after)return;
+   modal('Confirmar ciência',`<p>Esta confirmação registra que você recebeu a avaliação. Você pode discordar, pedir uma correção ou deixar um comentário mesmo depois de confirmar.</p>
+   <div class="soft"><b>Feedback da 1ª etapa</b><p class="mt4">Márcio · ${meet()}</p></div>${area('comment','Meu comentário (opcional)',s.comment)}`,'Recebi o feedback',d=>{s.ack=true;s.comment=d.comment;s.filter=0;return 'Ciência registrada. Você pode comentar quando quiser.'});return;
+  case 'comment':if(!after)return;modal('Comentário ou correção',`<p>Descreva o que gostaria de esclarecer com seu gestor. Sua mensagem fica junto da avaliação.</p>${area('comment','Mensagem para Márcio',s.comment,true)}`,'Registrar comentário',d=>{s.comment=d.comment;return 'Comentário disponível para o gestor.'});return;
+  case 'follow':modal('Retorno de Lucas',`<div>${tag(s.ack?'Recebimento confirmado':'Aguardando ciência',s.ack?'good':'warn',s.ack?'check':'clock')}</div><div class="panel"><h3>Comentário do colaborador</h3><p>${esc(s.comment||'Ainda não há comentário.')}</p></div><div><h3>Revisão em 18 dez</h3><p>${esc(s.pub.action)}</p></div>${btn('feedbackEdit','Preparar revisão do feedback','edit')}`);return;
+  case 'feedbackEdit':feedbackEdit();return;
+  case 'private':modal('Parecer interno',`<div class="note row">${ic('lock')} Somente gestão e RH autorizados. Não aparece na devolutiva.</div>
+  ${choice('rec','Recomendação para discussão',['A definir','Continuar a experiência','Reavaliar com o RH','Avaliar encerramento com o RH'],s.rec)}
+  ${area('privateText','Observações internas',s.privateText)}<p>O registro da recomendação não altera o contrato. A decisão é da gestão com o RH.</p>`,
+  'Salvar internamente',d=>{s.rec=d.rec;s.privateText=d.privateText;return 'Parecer salvo apenas na simulação da gestão.'});return;
+  case 'training':modal('Histórico de treinamento',`<div class="panel"><div class="between wrap"><b>Recepção e segurança</b>${tag('Concluído','good')}</div><p class="mt8">05 nov · Orientação com o líder de turno.</p></div><div class="panel"><div class="between wrap"><b>Organização da sala</b>${tag(after&&s.tasks[0].done?'Realizado':'Previsto',after&&s.tasks[0].done?'good':'warn')}</div><p class="mt8">${dateLabel(s.tasks[0].date)} · Márcio demonstra os locais de guarda.</p></div>`);return;
+  case 'review':
+   modal('Ficha de Lucas',`<p>1ª etapa · Registre o que observou em cada critério.</p><div>${criteria.map((c,i)=>`<div class="stack gap8" style="margin-bottom:17px"><label class="label">${i+1}. ${c[0]}${rateSelect(i,s.draft)}</label><details ${!s.draft.notes[i]&&[2,3].includes(s.draft.rates[i])?'open':''}><summary class="accent sm">${ic('talk')} Exemplo observado${ic('down')}</summary>${area('ex'+i,'Exemplo para Lucas',s.draft.notes[i])}</details></div>`).join('')}</div>${area('strength','Pontos fortes',s.draft.strength,true)}${area('improve','O que melhorar',s.draft.improve,true)}${area('action','Apoio do líder',s.draft.action,true)}`,'Salvar rascunho',(d,f)=>{
+   s.draft.rates=Array.from(f.querySelectorAll('[data-rate]'),el=>Number(el.value));s.draft.notes=criteria.map((_,i)=>s.draft.rates[i]===4?'':d['ex'+i]);
+   for(const k of ['strength','improve','action'])s.draft[k]=d[k];
+   s.dirty=true;return 'Ficha salva como rascunho interno.'});return;
+  case 'example':
+   modal(criteria[n][0],`<p class="muted">${criteria[n][1]}</p><div>${levelsTag(s.draft.rates[n])}</div>${area('note','Exemplo a compartilhar com o colaborador',s.draft.notes[n],[2,3].includes(s.draft.rates[n]))}`,'Salvar exemplo',d=>{s.draft.notes[n]=d.note;s.dirty=true;return 'Exemplo incluído no rascunho.'});return;
+  case 'publish':
+   if(!validation())return;
+   modal('Liberar feedback',`<p>Revise o conteúdo que Lucas poderá consultar. O parecer contratual permanece com a gestão.</p>
+   <details><summary class="accent">${ic('eye')} Conferir a versão de Lucas${ic('down')}</summary><div class="stack">${feedbackCard(s.draft)}</div></details>
+   <label class="start note"><input type="checkbox" name="done" required><span>Conversei com Lucas e expliquei os pontos da avaliação e os próximos passos.</span></label>`,'Liberar para Lucas',()=>{
+    s.pub=JSON.parse(JSON.stringify(s.draft));s.ack=false;s.dirty=false;s.filter=0;s.chosen=0;after=true;if(show==='lead')show='both';return 'Feedback liberado. Veja o resultado no portal de Lucas.'});return;
+  case 'task':if(!after)return;
+   s.tasks[n].done=!s.tasks[n].done;toast(s.tasks[n].done?'Combinado concluído.':'Combinado reaberto.');break;
+  case 'add':
+   modal('Novo combinado',`${field('title','O que precisa ser feito?','','text','maxlength="125"')}${choice('owner','Responsável',['Lucas','Márcio'],'Lucas')}${field('date','Até quando?','2026-12-18','date',`min="${s.date}" max="2026-12-18"`)}<p class="muted sm">${after?'Este combinado entrará no plano compartilhado.':'Este combinado ficará disponível após a conversa.'}</p>`,'Adicionar ao plano',d=>{
+    s.tasks.push({title:d.title,owner:d.owner==='Lucas'?0:1,date:d.date,done:false});return 'Combinado adicionado ao plano.'});return;
+  case 'guide':modal('Roteiro da conversa',`<div class="soft"><b>1 &nbsp; Ouvir Lucas</b><p class="mt4">“${esc(s.reply)}”</p>${s.ask?`<p class="mt4">${esc(s.ask)}</p>`:''}</div>
+  <div><h3>2 &nbsp; Reconhecer o que funciona</h3><p>${esc(s.draft.strength)}</p></div>
+  <div><h3>3 &nbsp; Falar de uma situação real</h3><p>${esc(s.draft.notes[8]||s.draft.improve)}</p></div>
+  <div><h3>4 &nbsp; Definir como apoiar</h3><p>${esc(s.draft.action)}</p></div>
+  <div><h3>5 &nbsp; Revisar em 18 dez</h3><p>Como vamos conferir juntos o que melhorou?</p></div>
+  ${btn('feedbackEdit','Editar a devolutiva','edit','ghost')}`);return;
+  default:return;
+  }
+  render();
+ }
+ document.addEventListener('click',ev=>{const el=ev.target.closest('[data-cmd]');if(el)handle(el.dataset.cmd)});
+ document.addEventListener('change',ev=>{
+  const el=ev.target;if(!el.matches('select[data-rate]'))return;
+  const i=Number(el.dataset.rate),v=Number(el.value),old=s.draft.rates[i];
+  if(pop.contains(el)){el.className='rating rate'+v;return}
+  if(v===s.draft.rates[i])return;
+  s.draft.rates[i]=v;s.dirty=true;
+  if(v===4||old===4)s.draft.notes[i]='';
+  render();
+  const updated=panel.querySelector(`[data-rate="${i}"]`);if(updated)updated.focus({preventScroll:true});
+  if([2,3].includes(v))handle('example:'+i);
+  else toast('Rascunho alterado. O feedback de Lucas foi preservado.');
+ });
+ render();
+
+})();
+</script></body></html>
