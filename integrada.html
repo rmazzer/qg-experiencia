@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#124c3c"><title>Experiência integrada · Central QG</title><style>
+
+*{box-sizing:border-box}
+:root{font:14px/1.44 "Inter","Segoe UI",system-ui,Arial,sans-serif;color:#172b2d;background:#eef1f3;font-synthesis:none;--edge:#dce2e6;--faded:#58666c}
+body,h1,h2,h3,h4,p,blockquote{margin:0}
+body{min-width:280px;background:#eef1f3!important;color:#172b2d!important;color-scheme:light!important}#controls,#desk,.pbody,.lbody,.panel,.line,.task,.taskgroup,dialog{color:#172b2d}#controls .topline h1{color:#172b2d}#desk{padding-bottom:96px!important}.pair .window{color:#172b2d}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;text-align:inherit;cursor:pointer;padding:0;font-weight:600;line-height:1.28}
+button:not(:disabled):hover{filter:brightness(.96);box-shadow:0 0 0 2px #45596815}
+button:active{transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:3px solid #339bf6;outline-offset:2px}
+button,summary{touch-action:manipulation}
+a,button,summary,.line,.panel,section,article,div{min-width:0}
+svg.i{width:17px;height:17px;display:inline-block;flex:none;vertical-align:middle;stroke-width:1.8}
+h1,h2,h3,h4{font-weight:700;line-height:1.18;letter-spacing:-.035em}
+h1{font-size:26px}h2{font-size:21px}h3{font-size:16px}h4{font-size:14px;letter-spacing:-.01em}
+p,span,b,small,li,em,strong,blockquote{overflow-wrap:anywhere}
+small,.sm{font-size:12px}.xs{font-size:11px}
+.muted{color:var(--faded)}.accent{color:var(--a)}.bold,b,strong{font-weight:650}
+.row,.between,.inline,.start,.end{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}.start{align-items:flex-start}.end{justify-content:flex-end}
+.inline{display:inline-flex;gap:6px}.wrap{flex-wrap:wrap}.grow{flex:1}.shrink0{flex-shrink:0}
+.stack{display:grid;align-content:start;gap:14px}.gap4{gap:4px}.gap6{gap:6px}.gap8{gap:8px}.gap18{gap:18px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.upper{font-size:10.5px;letter-spacing:.115em;font-weight:750;text-transform:uppercase;line-height:1.45}
+#controls{background:#fff;border-bottom:1px solid #d7dfe2}
+.wraparea{max-width:1450px;margin:auto;padding:0 clamp(14px,3.1vw,48px)}
+.topline{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0}
+.logo{display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.09em;font-weight:850;font-size:16px;width:35px;height:35px;background:#193a36;color:#fff;border-radius:11px;flex:none;padding-right:2px}
+.topline h1{font-size:17px;letter-spacing:-.025em}
+.smallbtn,.textbutton{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:8px;font-size:12px;color:#4a5963}
+.smallbtn{border:1px solid #dce2e5;background:#fff}
+.variants{display:flex;gap:24px;align-self:stretch}
+.variants button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 3px 15px;color:#64717b;border-bottom:3px solid transparent;font-size:14px}
+.variants button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
+.variants button:hover{box-shadow:none;color:var(--a)}
+.numb{font-size:11px;border-radius:6px;background:#eef1f4;color:#586572;padding:4px 6px;font-variant-numeric:tabular-nums}
+[aria-pressed=true]>.numb{background:var(--a);color:#fff}
+.choices{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.segment{display:inline-flex;gap:2px;background:#e9edf0;border-radius:10px;padding:3px}
+.segment button{display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:8px 12px;border-radius:7px;color:#505f69;font-size:12px}
+.segment [aria-pressed=true]{background:white;color:#152a30;box-shadow:0 1px 4px #263b4b1f}
+.segment .i{width:15px;height:15px}
+#desk{padding-bottom:36px}
+.explain{padding:17px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.explain p{font-size:13px;max-width:58ch;line-height:1.5;color:#485966}
+.explain b{color:var(--a)}
+.explain .segment{background:#dde4e8;flex-shrink:0}
+.pair{display:grid;grid-template-columns: minmax(332px,.86fr) minmax(0,2fr);align-items:start;gap:clamp(14px,2vw,30px)}
+.pair[data-show=person]{display:block;max-width:415px;margin:auto}
+.pair[data-show=lead]{display:block;max-width:1110px;margin:auto}
+.pair[data-show=person] .lead,.pair[data-show=lead] .person{display:none}
+.window{border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid #1729381c;box-shadow:0 3px 5px #152b3804,0 10px 26px #152b3808;container-type:inline-size}
+.person .window{border-radius:24px}
+.cap{color:#536670;font-weight:650;font-size:12px;display:flex;justify-content:space-between;gap:10px;padding:0 3px 9px;align-items:center}
+.cap .i{width:15px}
+.portal{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:14px 18px;background:white;border-bottom:1px solid var(--edge);color:#253032}
+.portal .logo{background:var(--a);width:29px;height:29px;border-radius:8px;font-size:14px}
+.portal b{font-size:14px;letter-spacing:-.03em}
+.portal .path{color:#657375;font-size:12px;border-left:1px solid #d7e0df;padding-left:12px;line-height:20px}
+.face{width:33px;height:33px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--soft);font-size:12px;font-weight:750;color:var(--a);letter-spacing:-.02em}
+.pbody{padding:16px}.lbody{padding:clamp(14px,3.4cqw,28px)}
+.person,.lead{font-size:13px}
+.panel{border:1px solid var(--edge);border-radius:15px;background:white;padding:16px}
+.flush{padding:0;overflow:hidden}
+.soft{background:var(--soft);color:var(--a);border-radius:12px;padding:13px}
+.note{background:#f6f8f9;border:1px solid #e5eaed;border-radius:10px;padding:12px;color:#43545d}
+.action,.ghost,.link,.round{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;border-radius:9px;font-weight:650;padding:11px 15px;min-height:40px;text-align:center;vertical-align:middle}
+.action{background:var(--a);color:white}.ghost,.round{background:white;color:var(--a);border:1px solid var(--edge)}
+.link{color:var(--a);padding:6px 3px;min-height:30px;font-size:12px}
+.round{width:34px;min-height:34px;padding:4px}.full{width:100%}
+.chip{display:inline-flex;gap:5px;align-items:center;font-size:11.5px;font-weight:650;line-height:1.3;padding:5px 9px;border-radius:7px;background:var(--soft);color:var(--a)}
+.chip .i{width:14px;height:14px}
+.good{background:#e2f4ea!important;color:#166448!important}.warn{background:#fff1db!important;color:#8b4d0a!important}.low{background:#ffe7e4!important;color:#a23b36!important}.calm{background:#edf1f4!important;color:#53636b!important}
+.tile{display:grid;place-items:center;border-radius:10px;width:36px;height:36px;flex:none;background:var(--soft);color:var(--a)}
+.sep{border-top:1px solid var(--edge);margin:14px 0}
+.foot{color:#64727b;font-size:11.5px;text-align:center;margin:21px auto 0}
+.light{color:white}.softtext{opacity:.83}
+.intro{margin-bottom:18px}
+.intro h1{margin-top:5px}
+.hero{position:relative;isolation:isolate;background:#124c3c;color:#fff;padding:21px 20px 0;overflow:hidden}
+.hero h2{font-size:25px;margin:8px 0;letter-spacing:-.04em}
+.art{display:block;width:calc(100% + 40px);height:auto;margin:-10px -20px 0}
+.meter{width:100%;border-radius:20px;height:7px;background:#e6ece9;overflow:hidden;display:flex;gap:2px}
+.meter>div{border-radius:inherit;background:var(--a)}
+.hero .meter{background:#ffffff36;height:6px}.hero .meter>div{background:#ceeb92}
+.day{font-size:28px;font-weight:700;letter-spacing:-.05em;line-height:1.12}.subday{font-size:12px;letter-spacing:0;font-weight:500}
+.rail{position:relative;display:grid;gap:0}
+.mile{display:flex;position:relative;align-items:flex-start;gap:12px;padding:0 0 18px}
+.mile:last-child{padding-bottom:0}
+.mile:not(:last-child):before{content:"";position:absolute;background:var(--edge);left:13px;top:22px;bottom:-6px;width:2px}
+.mile.done:before{background:#9ecdb4}
+.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;background:var(--bg);border:1px solid var(--edge);color:#60716b}
+.dot .i{width:15px;height:15px}
+.done .dot{color:var(--a);background:var(--soft);border-color:transparent}
+.now .dot{background:var(--a);color:white;border-color:var(--a);box-shadow:0 0 0 4px var(--soft)}
+.mile .text{padding-top:3px;flex:1}
+.mile .text p{margin-top:4px;font-size:12px}
+.mile .text button{margin-top:7px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{padding:14px 15px;background:white;border-radius:12px;border:1px solid var(--edge);display:grid;gap:8px;font-size:12px;color:#4e625c}
+.kpi strong{font-size:26px;line-height:1.15;color:#183d33;letter-spacing:-.04em}
+.kpi[aria-pressed=true]{background:var(--soft);border-color:#679882;color:var(--a)}
+.kpi .i{width:19px;height:19px}
+.line{display:grid;grid-template-columns:1.5fr .84fr 1fr 20px;align-items:center;gap:10px;padding:13px 16px;width:100%;font-size:12px;border-top:1px solid #e8edec;font-weight:500}
+.line .chip{justify-self:start}
+.line.pick{background:var(--soft);box-shadow:inset 3px 0 var(--a)}
+.line .who{font-size:13px;color:#263834}
+.line.header{font-size:11px;color:#5b6e6b;font-weight:600;background:#f8faf9;padding-block:9px}
+.line .face{background:#eef2f1;color:#52645d}
+.line.pick .face{background:var(--a);color:white}
+.sectionhead{padding:15px 16px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scoreblock{display:flex;gap:14px;align-items:center}
+.ring{display:grid;place-items:center;position:relative;border-radius:50%;width:94px;aspect-ratio:1;flex:none}
+.ring b{display:grid;place-content:center;text-align:center;border-radius:50%;width:76%;height:76%;background:#fff;font-size:24px;color:#183a72;line-height:1.04;letter-spacing:-.06em}
+.ring b small{font-size:11px;letter-spacing:0;margin-top:4px;font-weight:500;color:#657592}
+.key{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%}
+.skills .panel{border-radius:12px}
+.skills .portal{background:#193664;color:white;border:0}
+.skills .portal .path{color:#dae7f9;border-color:#506992}.skills .logo{background:#fff;color:#193664}
+.skillrow{display:grid;gap:10px;align-items:center;padding:10px 14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 31px;border-top:1px solid #e8edf4}
+.skillrow .n{color:#8190a6;font-size:11px;font-variant-numeric:tabular-nums}
+.skillrow strong{font-weight:600}
+select.rating{font-size:12px;min-height:32px;padding:6px 9px;border:1px solid transparent;border-radius:8px;font-weight:650;width:100%;cursor:pointer}
+.skillrow .round{width:31px;min-height:31px;border:1px solid #e2e9f1}
+.rate0{background:#e3edff;color:#164998}.rate1{background:#def5ef;color:#126653}.rate2{background:#fff0d6;color:#884c00}.rate3{background:#ffe5e3;color:#9b3735}.rate4{background:#ebeff4;color:#566776}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;text-align:left;font-weight:600;font-size:13px;padding:12px 0}
+summary::-webkit-details-marker{display:none}
+details[open]>summary .chev{transform:rotate(180deg)}
+details+details{border-top:1px solid var(--edge)}
+details p{font-size:12px;margin-bottom:12px}
+details .chev{margin-left:auto;width:15px}
+.omit{display:none!important}
+.label{display:grid;gap:6px;font-size:12px;font-weight:650;color:#31474a}
+textarea,input:not([type=checkbox]),select:not(.rating){border:1px solid #cbd6d8;background:white;border-radius:9px;padding:10px;width:100%;font-weight:400;font-size:14px;min-width:0;color:#1b3137}
+textarea{resize:vertical;min-height:82px;line-height:1.5}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--a);flex:none;margin:1px 0}
+dialog{background:#fff;color:#182e30;border:0;padding:0;border-radius:20px;width:min(565px,94vw);max-width:100%;max-height:90dvh;box-shadow:0 18px 90px #05182330}
+dialog::backdrop{background:#12242977;backdrop-filter:blur(3px)}
+dialog>form{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:90dvh}
+.dbody{overflow:auto;padding:20px 23px;overscroll-behavior:contain}
+.dhead,.dfoot{padding:17px 23px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dhead{border-bottom:1px solid var(--edge);flex-wrap:nowrap}.dhead h2{font-size:20px;flex:1}
+.dfoot{border-top:1px solid var(--edge);justify-content:flex-end}
+.dfoot button{flex-grow:1}
+.dbody p{font-size:13px}.dbody h3{margin-bottom:6px}
+#msg{position:fixed;z-index:15;bottom:20px;left:50%;transform:translateX(-50%);background:#152f2b;color:white;box-shadow:0 5px 30px #07221b30;border-radius:13px;padding:12px 18px;font-weight:550;max-width:94vw;width:max-content;text-align:center;pointer-events:none}
+#msg:empty{display:none}
+#err{font-size:13px;color:#a0342f;font-weight:600}
+@container(max-width:610px){
+ .line{grid-template-columns:1fr auto 16px;padding:12px;gap:6px}.line .due{display:none}
+ .portal .path,.hideSmall{display:none}.kpi{padding:12px 10px;gap:5px}.kpi strong{font-size:23px}
+ .skillrow{grid-template-columns:1fr 133px 30px;padding:10px;gap:7px}
+ .skillrow .n{display:none}.lbody{padding:14px}.intro h1{font-size:23px}.intro{align-items:start}
+}
+@container(max-width:480px){
+ .summary{grid-template-columns:1fr}.portal{padding:13px 15px}.line .who{font-size:12px}.line .face{display:none}
+ .skillrow{grid-template-columns:1fr 33px;gap:6px}.skillrow>div{grid-column:1/-1}.skillrow .n{display:inline}
+ .kpi .i{display:none}.kpi{font-size:11px}.kpi strong{font-size:21px}.panel:not(.flush){padding:13px}.sectionhead{padding:13px}
+ .rowActions>*{width:100%}.pbody{padding:13px}.taskgroup{padding:10px}.hero h2{font-size:24px}
+}
+
+
+:root{--a:#135d4b;--soft:#e3f3eb;--bg:#f6f8f6;--edge:#dce6e1;--faded:#52675f}
+body{background:#ebf0ee!important;color:#152f29!important}
+h1,h2,h3,h4,b,strong,button{font-family:inherit}
+body .window,body dialog,body .panel{color:#17342c}
+.hero h2,.spot h2,.hero p,.spot p{color:#fff!important}
+body button:disabled{opacity:.6}
+#controls{border-bottom:1px solid #d8e1dd}
+.wraparea{max-width:1430px;padding:0 clamp(14px,3vw,48px)}
+.topline{min-height:76px;padding-block:12px;gap:14px}
+.topline .logo{background:#103f33;color:#ceefa2;width:40px;height:40px;font-size:19px}
+.topline h1{font-size:18px}
+.segment{background:#e7eeea;border:1px solid #dfe7e2;border-radius:12px}
+.segment button{padding:9px 13px;font-size:12.5px;color:#51635e}
+.segment [aria-pressed=true]{color:#134f3e;box-shadow:0 1px 4px #0d39271c}
+.scene,.simuser{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scene{margin:18px 0 22px}.scene .segment{background:#dbe6e0;border:0}.scene .upper{font-size:11px;margin-right:4px}
+.simuser{padding:9px 13px;border:1px solid #ceddd6;border-radius:10px;color:#29483f;background:#ffffffb0;font-size:13px}.simuser .i{width:16px}
+.pair{grid-template-columns:minmax(338px,.88fr) minmax(0,1.85fr);gap:clamp(16px,2.4vw,36px)}
+.cap{color:#304c40;font-size:13px;padding-bottom:10px}.micro{font-size:11px;font-weight:500;color:#526860}
+.window{box-shadow:0 12px 34px #1a44330b,0 1px 5px #1a44330a;border-color:#d1ded7;border-radius:19px}
+.portal{padding:13px 18px}.portal .logo{background:#123f34;color:#d9efa7}
+.hero{background:linear-gradient(136deg,#123e35,#17634c);padding-top:18px}
+.glass{padding:3px 9px;border-radius:30px;border:1px solid #ffffff4d;background:#ffffff0a;color:#f4ffe8;font-size:11px;font-weight:600}
+.art{margin-top:7px}.hero h2{font-size:27px}.hero .upper{color:#d3f5cd}.hero .subday{color:#e5f3ec}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--edge)}
+.tabs button{flex:1;color:#5d726b;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;min-height:45px;padding:8px 7px 11px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:#105543;border-color:var(--a);font-weight:720}
+.tabs.small{background:#fff;gap:0}.tabs.small button{font-size:12px;min-height:46px;padding:10px 4px}
+.tabs button:hover{background:#eaf1ed;box-shadow:none}
+.lbody{padding:clamp(14px,3cqw,26px);gap:16px}.pbody{padding:clamp(12px,4.3cqw,20px)}
+.pbody h2{font-size:22px}.lbody h1{font-size:clamp(21px,3.5cqw,28px)}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--edge);border-radius:13px;padding:12px;color:#3f544c;font-size:12px}
+.pill strong{display:grid;place-items:center;background:#e6f0fe;color:#305585;font-size:20px;line-height:1;min-width:35px;height:35px;border-radius:10px}
+.pill.p0 strong{background:#fff0d8;color:#905019}.pill.p2 strong{background:#e2f2e9;color:#166345}
+.personbox{padding:3px 2px 0}.personbox .face{width:41px;height:41px;font-size:14px;color:#f2fff7;background:#24604e}
+.personbox b{font-size:16px;letter-spacing:-.026em}.personbox button{text-align:left}
+.personbox+.tabs{margin-top:-5px}.personbox button>.i{width:15px}
+.spot{padding:clamp(17px,3cqw,25px);background:radial-gradient(ellipse farthest-side at 115% 126%,#307458 0,#164c3d 85%);color:white;border-radius:16px;gap:14px}
+.spot .upper{color:#dcf3ae}.spot small{color:#e6f2ea}
+.spot h2{font-size:clamp(18px,2.9cqw,23px);line-height:1.24}.spot p{opacity:.9;max-width:70ch}
+.primary,.sub{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;padding:11px 15px;font-size:13px;min-height:41px}
+.primary{background:#daefa8;color:#193e30}.sub{color:#f7fff9;border:1px solid #c9ebdc55}
+.quickgrid,.duo,.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quickgrid .panel{grid-template-rows:auto auto 1fr auto;align-content:stretch}.quickgrid .panel>.between .i{color:var(--a)}
+.quickgrid .link{justify-self:start;padding:0}
+.panel{border-color:#dbe5df;border-radius:15px}
+.soft{color:#164c3a}.note{background:#f4f7f6;color:#344e45;border-color:#e0e9e4}
+.item{padding:8px 0}.item+.item,.private{border-top:1px solid var(--edge);padding-top:13px}
+.tutorial .tile,.item .tile{border-radius:50%}.item .grow{display:grid;gap:3px}
+.note .link{text-align:left;justify-self:start}.prose,.tt,.whoRow,.feedback p{white-space:pre-wrap;overflow-wrap:anywhere}
+.prose{margin-top:4px;line-height:1.48}
+.feedback{border-radius:11px;padding:13px;color:#24453a;background:#ecf6ef;font-size:13px}
+.feedback.f1{background:#fff4dd;color:#724113}.feedback.f2{background:#eef3f9;color:#2b4a68}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:600;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:12px}.legend .inline{min-width:41%}
+.legend strong{font-weight:750}.ring b{color:#183a32}.rate0,.rate1,.rate2,.rate3,.rate4{justify-self:start}
+.skillrow select.rating{min-height:38px}.skillrow button:first-child{min-height:38px}
+.skillrow .round{width:33px;min-height:33px}
+details>summary{min-height:45px}details summary .chip{max-width:47%}
+.taskgroup{background:#eaf1ed;padding:11px;border-radius:15px;display:grid;align-content:start;gap:10px}
+.taskgroup+.taskgroup{background:#ecf0f5}.person .taskgroup+.taskgroup,.dbody .taskgroup+.taskgroup{margin-top:10px}
+.person .acts{display:block}
+.task{border:1px solid #dce5e1;background:white;border-radius:12px;display:flex;gap:10px;align-items:start;padding:12px;font-size:13px}
+.tt{margin:5px 0;line-height:1.38;font-weight:600}
+.box{display:grid;place-items:center;width:22px;height:22px;flex:none;border:1.5px solid #c3d1cb;border-radius:7px;color:#fff;background:#f2f4f2}
+button.box{border-color:#438669;background:white;position:relative}
+button.box:after{position:absolute;content:'';inset:-8px}
+.box.checked{background:#187258;border-color:#187258}.completed .tt{color:#687c73;text-decoration:line-through}
+.task .muted{font-size:11px}.late,.danger{color:#a23329}
+.release{background:white;border:1px solid var(--edge);border-radius:12px;padding:15px}
+.dialogtitle{letter-spacing:-.02em}
+.dbody{padding:20px 22px}.dhead h2{font-size:19px}
+.whoRow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;width:100%;padding:13px;text-align:left;align-items:center}
+.whoRow>.row{grid-row:span 2}.whoRow>span{justify-self:end}.whoRow+.whoRow{border-top:1px solid var(--edge)}.whoRow.selected{background:#eaf6ee}
+.history>div{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;align-items:center;padding:9px 0;font-size:12px}
+.history>div+div{border-top:1px solid var(--edge)}.history .chip{padding:5px}
+.dbody p,.note,.label,.history span,.history b{overflow-wrap:anywhere}
+#msg{bottom:44px}.foot{color:#536861}
+dialog{margin:auto}button:hover:not(:disabled){filter:brightness(.975)}
+@container(max-width:580px){
+ .tabs button{font-size:12px}.tabs button .i{display:none}
+ .pill{flex-direction:column;align-items:flex-start;gap:5px;font-size:11.5px;padding:9px}
+ .pill strong{min-width:28px;height:28px;font-size:17px}.pills{grid-template-columns:1fr 1.25fr 1fr;gap:6px}
+ .lbody .acts{grid-template-columns:1fr}.quickgrid{gap:9px}.lbody{gap:13px}.portal .path{display:none}
+ .spot .row button{padding:10px 12px}
+}
+@container(max-width:455px){
+ .quickgrid{grid-template-columns:1fr}.personbox .face{width:34px;height:34px;font-size:12px}.personbox b{font-size:14px}
+ .personbox .chip{font-size:10.5px;padding:5px 6px}.lbody .ghost{font-size:12px;padding:9px 10px}
+ .tabs button{font-size:11.5px;padding-left:1px;padding-right:1px;gap:0}.sectionhead .segment button{font-size:11px;padding:8px}
+ .pill{font-size:10.5px;padding:8px 6px}.legend{gap:3px 9px}.ring{width:76px}.ring b{font-size:20px}
+ .spot .row button{flex:auto}.lbody h1{font-size:20px}.panel .skillrow{padding:10px 14px}
+ .lbody .release .action{width:100%}
+}
+@media(max-width:1060px){
+ .topline .tools span{display:none}.topline .tools button{border:1px solid var(--edge);padding:10px}
+ .pair{grid-template-columns:minmax(328px,.9fr) minmax(0,1.65fr);gap:16px}
+}
+@media(max-width:880px){
+ .pair{grid-template-columns:1fr}.person{width:100%;max-width:450px;margin:auto}
+ .topline{gap:10px}.topline .segment{order:3;flex:1 1 100%}.topline .segment button{flex:1}
+ .scene{margin:12px 0 17px;flex-wrap:wrap;gap:9px}.scene .upper{display:none}
+ .pair[data-show=lead]{max-width:780px}.topline .tools span{display:inline}.cap{font-size:12px}
+}
+@media(max-width:620px){
+ .wraparea{padding-inline:11px}.topline .tools span{display:none}.topline .tools button{padding:8px}
+ .topline .logo{width:33px;height:33px;font-size:15px}.topline h1{font-size:15px}
+ .topline small{font-size:10.5px}.topline .row{gap:6px}.topline{gap:8px;padding:10px 0}
+ .segment button{font-size:11.5px;padding:8px 7px;gap:4px}
+ .scene>.row,.scene .segment,.simuser{width:100%}.scene button{flex:1}.simuser{font-size:12px;padding:7px 10px}.scene{gap:6px;margin:10px 0 14px}
+ .dhead,.dbody,.dfoot{padding:15px}.dbody{padding-bottom:25px}.dhead h2{font-size:17px}.dfoot button{font-size:12px;padding:10px}
+ input:not([type=checkbox]),textarea,select:not(.rating){font-size:16px}.duo{grid-template-columns:1fr}
+ .whoRow{padding:10px}.whoRow .face{display:none}.whoRow .sm{font-size:11px}
+ .history>div{font-size:11px}.history .chip{font-size:10px}
+ .pair .window{border-radius:16px}.topline>.segment .i{width:14px}
+ .topline>.segment button{min-height:37px}
+}
+@media(max-width:380px){
+ .topline .logo,.topline>.segment .i{display:none}.topline small{font-size:10px}
+ .topline .tools button{padding:6px}.topline .tools{gap:3px}
+ .simuser .inline{font-size:11px}.lbody .pills{grid-template-columns:1fr 1.3fr 1fr}.pill span{overflow-wrap:normal}
+ .window .lbody{padding:11px}.history>div{gap:3px}.history .chip{font-size:9.5px}
+}
+@media print{#controls,.scene,#msg,.cap,.foot{display:none}.pair{display:block}.window{box-shadow:none;overflow:visible}.panel,.task{break-inside:avoid}.hero,.spot{print-color-adjust:exact}}
+
+.embedded{--reserved:94px}
+.embedded dialog{inset:0 0 var(--reserved);max-height:calc(100dvh - var(--reserved) - 34px)}
+.embedded dialog>form{max-height:calc(100dvh - var(--reserved) - 34px)}
+.embedded #msg{bottom:var(--reserved)}
+.embedded #desk{padding-bottom:calc(var(--reserved) + 40px)!important}
+.embedded .window button{scroll-margin-bottom:var(--reserved)}
+@media(max-width:670px){.embedded{--reserved:170px}}
+@media(max-height:490px){.embedded{--reserved:78px}.embedded .dfoot,.embedded .dhead{padding-block:8px}}
+
+</style></head><body><header id="controls"></header><main id="desk"></main><dialog id="dialog" aria-labelledby="dlgtitle"></dialog><div id="msg" role="status" aria-live="polite"></div><script>
+
+(function(){
+
+"use strict";
+const $=id=>document.getElementById(id), panel=$('desk'), pop=$('dialog'), topBar=$('controls');
+const paths={
+user:'M20 21v-2a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+users:'M16 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M13.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7 M18 15a5 5 0 0 1 3 5v1',
+check:'M4 12l5 5L20 6', arrow:'M4 12h16M14 6l6 6-6 6',right:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',add:'M12 4v16M4 12h16',x:'M6 6l12 12M18 6 6 18',
+clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M12 6v6l4 2',date:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4 M17 3v4 M3 10h18 M8 14h2 M14 14h2 M8 17h2',
+talk:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2M7 9h10M7 13h6',
+list:'M9 5h12M9 12h12M9 19h12M3 5l1 1 2-3M3 12l1 1 2-3M3 19l1 1 2-3',
+phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2',
+pc:'M4 3h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2 M12 18v3 M7 21h10',
+both:'M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1M10 4v16',
+lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2 M8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12 M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+edit:'M14 5l5 5M4 20l5-1L21 7l-4-4L5 15z',reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+star:'M12 2l3 6.6 7 .9-5 5 1.3 7L12 18l-6.3 3.5 1.3-7-5-5 7-.9z',
+flag:'M5 22V4c6-5 8 5 15 0v11c-7 5-10-5-15 0',
+target:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 12h.01',
+print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1',
+leaf:'M21 3C16 7 3 2 4 14a7 7 0 0 0 7 6C21 19 21 9 21 3M3 22l12-12',
+book:'M12 6C8 3 5 4 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3 0-6-1-10 2v15',
+};
+const ic=n=>n?`<svg class="i ${n==='down'?'chev':''}" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${paths[n]}"/></svg>`:'';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(cmd,label,icon='',cls='ghost',extra='')=>`<button type="button" class="${cls}" data-cmd="${cmd}" ${extra}>${ic(icon)}${label}</button>`;
+const tag=(t,c='',i='')=>`<span class="chip ${c}">${ic(i)}${t}</span>`;
+const seg=(a,b,c,sel)=>btn(a,b,c,'',`aria-pressed="${sel}"`);
+const face=(s)=>`<span class="face">${s}</span>`;
+const hr='<div class="sep"></div>';
+const profile=(who,sub,letters)=>`<div class="row">${face(letters)}<div><b>${esc(who)}</b><div class="muted sm">${esc(sub)}</div></div></div>`;
+const criteria=[
+ ['Assiduidade e pontualidade','Chegar no horário e comunicar imprevistos ao responsável.','Cumpriu os horários previstos na escala.'],
+ ['Disciplina e segurança','Usar os itens de proteção e cumprir as rotinas de segurança.','Usou os equipamentos de proteção durante os turnos observados.'],
+ ['Relacionamento com a equipe','Passar as informações do turno e tratar os colegas com respeito.','Ajudou um colega na troca de turno e explicou as pendências.'],
+ ['Interesse em aprender','Tirar dúvidas e praticar o que foi demonstrado.','Pediu para repetir a rotina de conferência até conseguir fazê-la sozinho.'],
+ ['Qualidade do trabalho','Executar a rotina completa e conferir o resultado.','Em dois turnos, precisou de ajuda na conferência final.'],
+ ['Cuidado com animais e equipamentos','Conduzir os animais com calma e avisar sobre problemas nos equipamentos.','Manteve o manejo tranquilo na entrada da ordenha.'],
+ ['Cumprimento de orientações','Aplicar os procedimentos combinados com o líder.','Seguiu a sequência definida para a troca de turno.'],
+ ['Iniciativa','Identificar o próximo passo e pedir orientação em caso de dúvida.','Em dois encerramentos, aguardou o pedido do líder para conferir o material.'],
+ ['Organização e higiene','Guardar os materiais e conferir a limpeza ao fim do turno.','Nos dias 12 e 14, ficaram materiais fora do lugar no fim da ordenha.'],
+ ['Adaptação à rotina','Conhecer os horários, as regras da fazenda e a divisão de tarefas.','Já faz a troca de turno com a equipe sem precisar de lembretes.']
+];
+const levels=['Ótimo','Bom','Regular','Insatisfatório','Não observado'];
+const palette=['#285fbd','#319b86','#e4a342','#cf5852','#a5b1c1'];
+const dateLabel=d=>{let [,m,day]=d.split('-');return day+' '+['','jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+m]};
+const meet=()=>`${dateLabel(s.date)} · ${esc(s.time)}`;
+const levelsTag=j=>tag(levels[j],'rate'+j);
+const pend=a=>a.filter(t=>!t.done).length;
+function toast(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',3500)}
+function farm(){
+ return `<svg class="art" aria-hidden="true" viewBox="0 0 400 100" fill="none">
+ <circle cx="312" cy="44" r="25" fill="#ffdc8d"/>
+ <g stroke="#b4d3ad" stroke-width="1.4" stroke-linecap="round"><path d="M238 19q5-3 9 2q3-6 9-4M213 29q3-3 7 0q2-5 6-4"/></g>
+ <path fill="#569273" d="M0 55Q65 12 146 49Q215 78 281 45Q330 19 400 41V100H0"/>
+ <path fill="#92b777" d="M0 40Q50 35 115 64Q200 88 296 57Q359 38 400 54V100H0"/>
+ <path fill="#c5d786" d="M90 94L190 62Q280 37 400 76V100H90"/>
+ <g fill="#174937"><path d="M114 62V26L136 13L158 26V63Z"/><path d="M111 27L136 10L161 27H155L136 16L117 27" fill="#f7c582"/><path d="M158 26h42l-22-14h-42z" fill="#d08353"/><path d="M158 26h40v36h-40z" fill="#397558"/><path d="M128 63V39h16v24" fill="#ffe1a4"/><path d="M167 33h9v9h-9zm14 0h9v9h-9z" fill="#f1cc83"/><rect x="82" y="18" width="25" height="46" rx="2" fill="#e1e2b2"/><path d="M80 18q14-22 29 0z" fill="#d48759"/><path d="M87 27h15m-15 9h15m-15 9h15" stroke="#9dac80" stroke-width="1.7"/></g>
+ <path d="M0 51q122-10 249 26L379 100H0" fill="#477f4c"/><path d="M0 78Q95 61 204 86l53 14H0" fill="#275e44"/>
+ <g stroke="#98b866" stroke-width="3"><path d="M211 62Q294 62 400 98M230 59Q300 57 400 86M249 55Q343 55 400 76"/></g>
+ <path d="M0 100V88Q164 58 358 100Z" fill="#164c3b"/>
+ <g fill="#173f34"><path d="M345 71V50h4v21M359 72V46h4v26M375 75V52h4v23"/><ellipse cx="347" cy="44" rx="8" ry="17"/><ellipse cx="361" cy="37" rx="9" ry="23"/><ellipse cx="377" cy="45" rx="8" ry="19"/></g>
+ <g stroke="#d7d49b" stroke-width="2.3"><path d="M32 75V60m30 13V58m27 14V57m26 15V57m25 16V58M17 65Q85 59 154 65M17 72Q85 66 154 72"/></g></svg>`;
+}
+
+
+function area(name,title,value,required=false){return `<label class="label">${title}<textarea name="${name}" maxlength="500" ${required?'required':''}>${esc(value)}</textarea></label>`}
+ function field(name,title,value,type='text',extra=''){return `<label class="label">${title}<input type="${type}" name="${name}" value="${esc(value)}" ${extra} required></label>`}
+ function choice(name,title,items,chosen){return `<label class="label">${title}<select name="${name}">${items.map(t=>`<option ${chosen===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
+ function modal(title,html,label='',save=null){
+  pop.innerHTML=`<form id="dialogform"><header class="dhead"><h2 id="dlgtitle">${title}</h2>${btn('close','','x','round','aria-label="Fechar"')}</header><div class="dbody"><div class="stack">${html}<div role="alert" id="err"></div></div></div><footer class="dfoot">${btn('close',label?'Cancelar':'Fechar','','ghost')}${label?`<button class="action" data-cmd="sendForm" type="button">${label}</button>`:''}</footer></form>`;
+  if(!pop.open)pop.showModal();
+  const form=$('dialogform');
+  form.onsubmit=e=>{
+   e.preventDefault();
+   if(!save||form.reportValidity&&!form.reportValidity())return;
+   const data=Object.fromEntries(new FormData(form).entries());
+   for(const fld of form.querySelectorAll('input[required],textarea[required]')){
+    if(!String(fld.value).trim()){$('err').textContent='Preencha todos os campos obrigatórios.';fld.focus();return}
+   }
+   for(const k in data) data[k]=data[k].trim();
+   const result=save(data,form);
+   if(!result){if($('err')?.textContent)$('err').scrollIntoView({block:'nearest'});return;}
+   pop.close();render();toast(result);if(result.startsWith('Feedback disponível')||result.startsWith('Leitura confirmada'))window.scrollTo(0,0);
+  };
+ }
+ 
+
+const today='2026-12-18',clone=x=>JSON.parse(JSON.stringify(x)),name=p=>p.full.split(' ')[0];
+const plus=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10);
+const day=(p,n)=>plus(today,n-p.day), end=p=>day(p,p.day>45?90:45),cycle=p=>p.day>45?2:1;
+const df=d=>dateLabel(d)+(d.slice(0,4)==='2026'?'':' '+d.slice(0,4));
+const owner=(t,p=s)=>t.owner?'Márcio':name(p);
+const progress=(a,b)=>`<div class="meter" role="progressbar" aria-label="Progresso" aria-valuenow="${a}" aria-valuemax="${b}"><div style="width:${Math.round(100*a/(b||1))}%"></div></div>`;
+const stats=ts=>`${ts.length-pend(ts)} de ${ts.length}`;
+const initial=[['Lucas Santos','Ordenha','LS',41,'14:30',false],['Nina Lopes','Bezerreiro','NL',36,'09:00',false],['Caio Ramos','Alimentação','CR',86,'16:00',true],['Júlia Mendes','Ordenha','JM',45,'10:00',true]];
+function make(i){
+ const [full,sector,ini,age,time,after]=initial[i],p={full,sector,ini,day:age,time,after,ask:'',answer:'',rec:'A definir',privateText:'',tab:0,view:0,filter:0,adapt:'A equipe apresentou a rotina do turno. Reforçar a conferência final e retomar na próxima conversa.',reviewText:'',doneReview:false};
+ const dt=p.date=day(p,age===36?40:age===45?40:age===86?85:41);
+ p.place=['Sala de apoio da ordenha','Sala do bezerreiro','Escritório da alimentação','Sala da ordenha'][i];
+ const theme=['os materiais da sala de ordenha','os utensílios do bezerreiro','as ferramentas do vagão misturador','os materiais da sala de ordenha'][i];
+ const areas=['nos suportes sinalizados','na prateleira de higienização','no armário de ferramentas','nos suportes sinalizados'][i];
+ const notes=criteria.map(c=>c[2]);
+ if(i) notes[8]=`Em dois turnos, ${theme} ficaram fora do local indicado.`;
+ if(i===1){notes[5]='Conferiu a limpeza das mamadeiras e avisou sobre um bico com desgaste.';notes[7]='Ainda não acompanhamos uma troca completa de turno.'}
+ if(i===2){notes[5]='Conferiu o vagão antes de sair e comunicou o desgaste de uma peça.';notes[4]='Conferiu a pesagem e a sequência de carga sem ajuda.';notes[7]='Separou os materiais antes de receber o pedido.';notes[8]='Guardou as ferramentas no lugar em três dos últimos quatro turnos.'}
+ if(i===3){notes[4]='Concluiu a conferência sem ajuda.';notes[7]='Antecipou a organização do turno.';notes[8]='Deixou os materiais limpos e identificados ao final de cada turno.'}
+ const t=(title,who,n,k=8)=>({title,owner:who,date:plus(dt,n),k,done:false});
+ const draft={rates:[[0,1,0,0,2,1,1,2,3,1],[1,1,0,0,2,1,1,4,2,1],[0,1,0,0,1,1,1,1,2,1],[0,1,0,0,1,1,1,1,0,1]][i],notes,
+ strength:i===2?'Você já confere a pesagem sozinho e se antecipa à troca de turno.':'Você cumpre os horários, ajuda a equipe e procura aprender.',
+ improve:i===3?'Mantenha a conferência final e ajude o colega que está aprendendo.':`Ao encerrar o turno, guarde ${theme} ${areas}.`,
+ action:'Vamos conferir juntos o fim do turno e tirar as dúvidas sobre a organização.',
+ review:plus(dt,3), tasks:[t('Mostrar onde guardar cada material',1,0),t(`Guardar ${theme} ${areas}`,0,1),t('Identificar os locais de guarda com etiquetas',1,1),t('Usar a lista de conferência no fim do turno',0,2,4)]};
+ p.draft=draft;p.pub=clone(draft);p.pub.schedule={date:p.date,time:p.time,place:p.place};if(p.date>today){const delta=(Date.parse(today)-Date.parse(p.date))/864e5;p.pub.schedule.date=today;p.pub.tasks.forEach(t=>t.date=plus(t.date,delta));p.pub.review=plus(p.pub.review,delta)}
+ p.pub.tasks.forEach((a,k)=>a.done=k===0||i===3);p.ack=i===3;p.comment=i===3?'Consegui seguir a lista durante a troca de turno.':'';p.kind='Comentário';p.leaderReply='';p.support='';p.doneReview=i===3;p.reviewText=i===3?'A equipe confirmou a organização nos três últimos turnos. Manter a conferência.':'';
+ if(age>45)p.past={rates:[1,1,1,0,2,1,1,2,3,4],tasks:['Conferir a pesagem com o líder','Organizar o armário de ferramentas'],review:'A pesagem já faz parte da rotina. Falta manter a organização em todos os turnos.'};
+ return p;
+}
+let team=initial.map((x,i)=>make(i)),s=team[0],show=window.matchMedia('(max-width:880px)').matches?'lead':'both',timer,filter='Todos',sector='Todos',picked=-1;
+const stage=p=>!p.after?0:(!p.ack||!p.doneReview||pend(p.pub.tasks))?1:2;
+const status=p=>!p.after?(p.date<today?'Reagendar':p.date===today?'Conversa hoje':'Em avaliação'):!p.ack?'Aguarda ciência':pend(p.pub.tasks)?'Em andamento':!p.doneReview?'Em revisão':'Revisado';
+const statusTag=p=>tag(status(p),stage(p)===2?'good':stage(p)===1?'calm':'warn',stage(p)===2?'check':'clock');
+const next=p=>p.after?p.pub.review:p.date;
+const stageNames=['Conversa','Acompanhamento','Revisado'];
+const important=j=>j===2||j===3;
+function invalid(d){
+ let bad=d.rates.findIndex((j,i)=>important(j)&&!d.notes[i].trim());
+ if(bad>=0)return `Registre o que observou em “${criteria[bad][0]}”.`;
+ if(!d.strength||!d.improve||!d.action)return 'Complete a devolutiva antes de liberar.';
+ if(!d.tasks.length)return 'Combine pelo menos uma ação com a equipe.';
+ if(d.review<s.date||d.review>end(s))return 'Marque uma revisão entre a conversa e o fim da etapa.';
+ if(d.tasks.some(t=>t.date<s.date||t.date>d.review))return 'Ajuste os prazos dos combinados para o período entre a conversa e a revisão.';
+ return '';
+}
+const data=()=>s.after?s.pub:s.draft;
+const mini=(title,txt,ico='list',cmd='')=>`<div class="row item"><span class="tile">${ic(ico)}</span><div class="grow"><b>${title}</b><div class="muted sm">${txt}</div></div>${cmd?btn(cmd,'','right','round',`aria-label="Abrir ${title}"`):''}</div>`;
+const lines=(a)=>`<p class="prose">${esc(a)}</p>`;
+function portal(emp){
+ return `<header class="portal"><div class="row"><span class="logo">QG</span><b>${emp?'Colaborador':'Pessoas'}</b>${emp?'':`<span class="path">Equipe &nbsp; / &nbsp; Experiência</span>`}</div><div class="row"><span class="sm bold">${emp?name(s):'Márcio'}</span>${face(emp?s.ini:'MR')}</div></header>`;
+}
+function tabs(emp){
+ return `<nav class="tabs ${emp?'small':''}" aria-label="${emp?'Meu portal':'Ficha do gestor'}">${(emp?['Jornada',s.after?'Feedback':'Critérios','Combinados']:['Jornada','Competências','Combinados']).map((t,i)=>seg((emp?'view':'tab')+':'+i,t,emp?'':['flag','list','talk'][i],(emp?s.view:s.tab)===i)).join('')}</nav>`;
+}
+function milestones(emp){
+ const c=cycle(s)===1?[[1,'Boas-vindas'],[15,'Conversa de adaptação'],[35,'Avaliação das competências'],[40,'Conversa de feedback'],[45,'Fim da primeira etapa']]:[[46,'Início da segunda etapa'],[75,'Reavaliação das competências'],[85,'Conversa de feedback'],[90,'Fim da segunda etapa']];
+ const n=c.length;
+ const items=c.map(([d,title],i)=>{
+ const isTalk=i===n-2,isLast=i===n-1,isRate=i===n-3;
+ const date=isTalk?s.date:day(s,d),done=isTalk?s.after:isLast?false:isRate?s.after||!invalid(s.draft):date<=today;
+ let desc=isTalk?`${s.time} · ${esc(s.place)}`:isLast?(emp?'Conversa com a liderança sobre os próximos passos.':'Revisar o histórico e registrar o parecer interno.'):isRate?(emp?'Confira o que se espera de você.':`${s.after?'Devolutiva liberada':'Ficha em preparação'} · 10 critérios`):d===15?(emp?'Como está a sua rotina no setor?':'Acolhimento e necessidades de treinamento.'):'Apresentação da equipe e das rotinas.';
+ if(isRate&&emp)desc='O líder acompanha dez pontos da sua rotina.';
+ const link=isTalk?(emp?(s.after?'feedback':'ask'):(s.after?'readonly':'schedule')):isRate?(emp?'guide':'tab:1'):d===15&&!emp?'adapt':isLast&&!emp?'private':'';
+ return {date,title,desc,done:emp&&isRate?date<today:done,link,icon:isLast?'flag':isRate?'list':'talk',milestone:isTalk&&date!==day(s,d)?'':`${d}º dia`};
+ });
+ if(!emp&&s.date>day(s,c[n-2][0]))items.splice(n-2,0,{title:'Confirmar data do feedback',date:day(s,c[n-2][0]),desc:'Conversa agendada para '+df(s.date)+' às '+esc(s.time)+'.',done:true,icon:'date',link:s.after?'readonly':'schedule',milestone:c[n-2][0]+'º dia'});
+ if(s.after)items.splice(items.length-1,0,{title:'Revisão dos combinados',date:s.pub.review,desc:stats(s.pub.tasks)+' ações concluídas',done:s.doneReview,icon:'target',link:emp?'view:2':'tab:2',milestone:''});
+ const now=items.findIndex(x=>!x.done);
+ return `<div class="rail">${items.map((m,i)=>`<div class="mile ${m.done?'done':i===now?'now':''}"><span class="dot">${ic(m.done?'check':m.icon)}</span><div class="text"><div class="between wrap gap4"><b>${m.title}</b><small class="muted">${df(m.date)}${!emp&&m.milestone?' · '+m.milestone:''}</small></div><p class="muted">${m.desc}</p></div>${m.link?btn(m.link,'','right','round',`aria-label="${m.title}"`):''}</div>`).join('')}</div>`;
+}
+
+
+const summarize=(d,withAction=true)=>`<div class="stack gap8">${[['star','Pontos fortes',d.strength],['target','O que melhorar',d.improve],...(withAction?[['talk','Como vamos praticar',d.action]]:[])].map(([icon,a,b],i)=>`<section class="feedback f${i}"><div class="inline bold">${ic(icon)}${a}</div>${lines(b)}</section>`).join('')}</div>`;
+function distribution(d){
+ let last=0,counts=levels.map((a,i)=>d.rates.filter(r=>r===i).length);
+ const colors=counts.map((n,i)=>{const prev=last;last+=n*10;return `${palette[i]} ${prev}% ${last}%`}).join(',');
+ return `<div class="scoreblock"><div class="ring" style="background:conic-gradient(${colors})"><b>${10-counts[4]}<small>observados</small></b></div><div class="legend grow">${levels.map((l,i)=>`<span class="inline"><i class="key" style="background:${palette[i]}"></i>${l} <strong>${counts[i]}</strong></span>`).join('')}</div></div>`;
+}
+function guide(d=null){
+ return `<div>${criteria.map(([title,expectation],i)=>`<details><summary><span class="grow">${title}</span>${d?levelsTag(d.rates[i]):''}${ic('down')}</summary><p>${expectation}</p>${d?`<section class="soft sm" style="margin-bottom:10px"><b>${d.rates[i]===4?'A observar':'Exemplo do turno'}</b>${lines(d.notes[i]||(d.rates[i]===4?'Vamos observar a rotina em outra oportunidade.':'Sem observação adicional.'))}</section>`:''}</details>`).join('')}</div>`;
+}
+const replyBox=(emp)=>s.comment?`<div class="note stack gap8"><b>${esc(s.kind)} de ${name(s)}</b>${lines(s.comment)}${s.leaderReply?`<b>Retorno de Márcio</b>${lines(s.leaderReply)}`:''}${!emp?btn('answerFeedback',s.leaderReply?'Editar resposta':'Responder','talk','link'):''}</div>`:'';
+const dialogThread=emp=>s.ask?`<div class="note stack gap6"><b>${emp?'Sua pergunta':'Pergunta de '+name(s)}</b>${lines(s.ask)}${s.answer?`<b>Márcio respondeu</b>${lines(s.answer)}`:''}${emp?'':btn('answerAsk',s.answer?'Editar resposta':'Responder','talk','link')}</div>`:'';
+const ackAction=()=>`<div class="stack gap8">${s.ack?tag('Leitura confirmada','good','check'):btn('ack','Confirmar ciência','check','action full')}<small class="muted">A ciência confirma a leitura. Você pode discordar e pedir uma correção.</small>${btn('comment',s.comment?'Editar meu retorno':'Comentar ou pedir correção','talk','ghost full')}${replyBox(true)}</div>`;
+function feedback(d,preview=false){
+ return `<section class="stack"><div class="between wrap">${profile(s.full,s.sector+' · '+cycle(s)+'ª etapa',s.ini)}${tag(df(s.date)+' · '+s.time,'calm','date')}</div>${summarize(d)}<div class="panel"><h3>Competências</h3><p class="sm muted mt4">Abra cada ponto para ler o exemplo do seu turno.</p>${guide(d)}</div>${s.past?btn('history','Comparar as duas etapas','list','ghost'):''}<div><div class="between"><h3>Combinados</h3>${tag('Revisão em '+df(d.review),'','date')}</div>${taskList(d,null,true)}</div>${!preview?ackAction():''}</section>`;
+}
+function taskList(d,who,readOnly=false){
+ const list=d.tasks.map((t,i)=>({...t,i})).sort((a,b)=>a.date.localeCompare(b.date));
+ const row=t=>{
+ let mine=who===t.owner,edit=!s.after&&!readOnly&&who===1;
+ const check=readOnly||edit||!mine?`<span class="box ${t.done?'checked':''}">${t.done?ic('check'):''}</span>`:btn('task:'+t.i,t.done?ic('check'):'','',`box ${t.done?'checked':''}`,`aria-label="${t.done?'Reabrir':'Concluir'} ${esc(t.title)}" aria-pressed="${t.done}"`);
+ return `<div class="task ${t.done?'completed':''}">${check}<div class="grow"><div class="between gap4"><small class="bold accent">${owner(t)}${!readOnly&&mine?' · você':''}</small><small class="${t.date<today&&!t.done?'late':'muted'}">${t.done?'Feito':t.date<today?'Em atraso · ':t.date===today?'Hoje · ':''}${t.done?'':df(t.date)}</small></div><div class="tt">${esc(t.title)}</div><small class="muted">${criteria[t.k][0]}</small></div>${edit?btn('editTask:'+t.i,'','edit','round',`aria-label="Editar combinado ${t.i+1}"`):''}</div>`;
+ };
+ return `<div class="${readOnly?'':'acts'}">${(readOnly?[0,1]:[who,1-who]).map(k=>list.some(t=>t.owner===k)?`<div class="taskgroup">${!readOnly?`<div class="between"><b>${k===who?'Minhas ações':k?'Ações de Márcio':'Ações de '+name(s)}</b><small class="muted">${stats(list.filter(t=>t.owner===k))}</small></div>`:''}${list.filter(t=>t.owner===k).map(row).join('')}</div>`:'').join('')}</div>`;
+}
+function plan(emp){
+ if(!s.after&&emp)return `<section class="panel stack"><span class="tile">${ic('talk')}</span><h3>O que vamos combinar?</h3><p>Na conversa com Márcio, vocês vão decidir o que praticar, qual apoio você precisa e quando vão conferir o resultado.</p><div class="soft">${meet()}<br>${esc(s.place)}</div>${btn('ask','Levar uma dúvida','talk','action')}${dialogThread(true)}</section>`;
+ const d=data(),count=d.tasks.length;
+ return `<div class="stack"><section class="panel stack gap8">
+ <div class="between wrap"><div><div class="upper accent">${s.after?'Plano de ação':'Preparar a conversa'}</div><h3 class="mt4">${s.after?`${stats(d.tasks)} ações concluídas`:`${count} combinados em rascunho`}</h3></div>${!emp&&!s.after?btn('editTask:-1','Novo combinado','add'):''}</div>
+ ${s.after?progress(count-pend(d.tasks),count):''}
+ <div class="between wrap"><b class="inline">${ic('date')} Revisão em ${df(d.review)}</b>${!emp&&!s.after?btn('reviewDate','Alterar data','edit','link'):''}</div>
+ <p class="muted sm">${s.after?'Marque o que você fez. A outra pessoa atualiza as próprias ações.':'Cada ação tem um responsável, um prazo e uma competência. Só aparece no portal após a liberação.'}</p></section>
+ ${taskList(d,emp?0:1)}
+ ${!emp&&!s.after?`<div class="panel stack gap8"><div class="between"><h3>Devolutiva</h3>${btn('editFeedback','Editar','edit','link')}</div>${summarize(d)}</div>${releaseBar()}`:''}
+ ${s.after?`<section class="panel stack gap8"><h3>Revisão com a liderança</h3>${s.support?`<div class="note"><b>Pedido de apoio de ${name(s)}</b>${lines(s.support)}</div>`:''}${s.reviewText?`<div class="soft"><b>${s.doneReview?'Revisão realizada':'Próxima orientação'}</b>${lines(s.reviewText)}</div>`:'<p class="muted">Registrem o que funcionou e o que ainda precisa de ajuda.</p>'}${emp?btn('support',s.support?'Atualizar pedido':'Pedir apoio ao líder','talk'):btn('review',s.doneReview?'Ver revisão':'Registrar orientação ou revisão','edit')}${s.past?btn('history','Ver evolução desde a 1ª etapa','list','link'):''}</section>`:''}</div>`;
+}
+function employee(){
+ const d=s.pub;
+ const hero=`<div class="hero"><div class="between"><div class="upper">Minha experiência</div><span class="glass">${cycle(s)}ª etapa</span></div><h2>Olá, ${name(s)}!</h2><div class="between subday"><span>${s.sector} · Líder Márcio</span><b>Dia ${s.day} de ${cycle(s)===1?45:90}</b></div><div class="mt12">${progress(s.day,cycle(s)===1?45:90)}</div>${farm()}</div>`;
+ const nextCard=s.after?`<section class="panel stack gap8">${tag(s.ack?'Leitura confirmada':'Feedback disponível','good','check')}<h2>${s.ack?'Seus combinados':'Sua conversa com Márcio'}</h2><p>${esc(s.ack?d.action:d.strength)}</p>${s.ack?progress(d.tasks.length-pend(d.tasks),d.tasks.length):''}${btn(s.ack?'view:2':'feedback',s.ack?'Acompanhar ações':'Ler e confirmar ciência','right','action full')}${btn(s.ack?'feedback':'view:2',s.ack?'Reler feedback':`Combinados · ${stats(d.tasks)} concluídos`,'list','link')}</section>`:
+ `<section class="panel stack gap8"><div class="between"><span class="upper accent">Próxima conversa</span>${s.date===today?tag('Hoje','warn','clock'):tag('Agendada','','date')}</div><h2>${df(s.date)} às ${esc(s.time)}</h2><p class="sm muted">${esc(s.place)} · com Márcio</p><p>O que já está fácil no seu turno? Pense em uma coisa que ainda quer aprender.</p>${btn('ask',s.ask?'Ver minha dúvida':'Enviar uma dúvida','talk','action full')}${dialogThread(true)}</section>`;
+ const journey=`${nextCard}<section class="panel stack"><h3>Minha jornada</h3>${milestones(true)}</section>${s.after?dialogThread(true):''}${s.past?btn('history','Comparar etapas','list'):''}`;
+ const defs=`<section class="panel"><h3>O que esperam de mim?</h3><p class="muted sm mt8">Toque em um critério para saber como praticar. Os exemplos do líder chegam depois da conversa.</p>${guide()}</section>${btn('ask','Falar com Márcio','talk','action')}`;
+ return `${portal(true)}${s.view===0?hero:''}${tabs(true)}<div class="pbody stack">${s.view===0?journey:s.view===1?(s.after?`<section class="panel stack"><div class="between"><h3>Meu feedback</h3>${tag(df(s.date),'','date')}</div>${summarize(d)}${btn('feedback','Ver os 10 critérios e exemplos','list')}${s.past?btn('history','Comparar etapas','list'):''}${ackAction()}${btn('view:2','Meus combinados','right','link')}</section>`:defs):plan(true)}</div>`;
+}
+
+
+function releaseBar(){
+ const message=invalid(s.draft);
+ return `<section class="release stack gap8">${message?`<div class="warn soft">${esc(message)}</div>`:''}<div class="between wrap"><span class="muted sm inline">${ic('lock')} Só após a conversa presencial</span>${btn('preview','Prévia e liberação','eye','action')}</div></section>`;
+}
+function skills(){
+ const d=data(),bad=invalid(d);
+ return `<div class="stack"><section class="panel stack"><div class="between wrap"><h3>Avaliação por competência</h3>${tag(s.after?'Liberada':'Rascunho',s.after?'good':'calm',s.after?'check':'lock')}</div>${distribution(d)}
+ <p class="sm muted">${s.after?'Abra cada item para consultar os exemplos compartilhados.':'Regular e Insatisfatório exigem um exemplo observado. Use Não observado se ainda não acompanhou a atividade.'}</p>
+ ${s.past?btn('history','Comparar com a 1ª etapa','list'):''}</section>
+ <section class="panel flush"><div class="sectionhead between wrap"><div class="segment">${seg('pick:-1','Todos · 10','',picked===-1)}${seg('pick:1','A desenvolver · '+d.rates.filter(important).length,'',picked===1)}</div>${!s.after?btn('training','Treinamentos','book','link'):''}</div>
+ ${criteria.map((c,i)=>picked===1&&!important(d.rates[i])?'':`<div class="skillrow">
+ <button class="row gap8" data-cmd="criterion:${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><div><strong>${c[0]}</strong>${important(d.rates[i])&&!d.notes[i]?'<div class="late sm">Falta exemplo</div>':s.past?`<div class="muted sm">1ª etapa · ${levels[s.past.rates[i]]}</div>`:''}</div></button>
+ ${s.after?levelsTag(d.rates[i]):`<select aria-label="Nível de ${c[0]}" data-rate="${i}" class="rating rate${d.rates[i]}">${levels.map((l,k)=>`<option value="${k}" ${k===d.rates[i]?'selected':''}>${l}</option>`).join('')}</select>`}
+ ${btn(`criterion:${i}`,'',s.after?'eye':'edit','round',`aria-label="${s.after?'Ver':'Editar'} ${c[0]}"`)}</div>`).join('')}
+ ${picked===1&&!d.rates.some(important)?'<p class="note">Nenhum critério marcado como Regular ou Insatisfatório.</p>':''}</section>
+ ${!s.after?`<div class="between wrap">${btn('editFeedback','Editar devolutiva','edit')}${btn('tab:2','Revisar combinados','arrow','action')}</div>${bad?`<div class="warn soft">${esc(bad)}</div>`:''}`:btn('tab:2','Ver combinados','arrow','action')}</div>`;
+}
+function overview(){
+ const d=data(),focus=d.rates.findIndex((x,i)=>important(x)&&!d.notes[i]),idx=focus>=0?focus:d.rates.includes(3)?d.rates.indexOf(3):d.rates.findIndex(important),error=invalid(d);
+ const action=s.after?(s.doneReview?'Revisão registrada':s.ack?'Acompanhar os combinados':'Feedback liberado'):s.date===today?'Conversa de hoje':'Preparar a conversa';
+ const r=s.after?(s.doneReview?`Revisão em ${df(d.review)} · ${stats(d.tasks)} ações concluídas`:`${s.ack?'Leitura confirmada':'Aguardando a leitura de '+name(s)} · Revisão em ${df(d.review)}`):`${meet()} · ${esc(s.place)}`;
+ return `<div class="stack">
+ <section class="spot stack"><div class="between gap8 wrap"><div class="inline upper">${ic(s.after?'target':'date')} ${action}</div><small>${s.after?stats(d.tasks)+' ações':d.rates.filter((j,k)=>!important(j)||d.notes[k]).length+'/10 critérios prontos'}</small></div>
+ <div><h2>${r}</h2><p class="mt8">${s.after?esc(s.doneReview?s.reviewText:d.action):error||'Confira a devolutiva com '+name(s)+' e definam juntos quem faz o quê.'}</p></div>
+ <div class="row wrap gap8">${s.after?btn('tab:2','Acompanhar plano','list','primary')+btn('return','Ver retorno','talk','sub'):btn('preview','Prévia e liberação','eye','primary')+btn('schedule','Reagendar','date','sub')}</div></section>
+ ${dialogThread(false)}${s.after?replyBox(false):''}
+ <div class="quickgrid">
+ <section class="panel stack gap8"><div class="between"><span class="upper accent">Competências</span>${ic('list')}</div><h3>${idx>=0?criteria[idx][0]:'Rotina acompanhada'}</h3><p class="muted sm">${idx>=0?esc(d.notes[idx]||'Inclua um exemplo antes da conversa.'):'Confira os exemplos dos dez critérios.'}</p>${btn(idx>=0?'criterion:'+idx:'tab:1',s.after?'Ver exemplo':idx>=0?'Revisar exemplo':'Abrir ficha','right','link')}</section>
+ <section class="panel stack gap8"><div class="between"><span class="upper accent">Combinados</span>${ic('target')}</div><h3>${s.after?stats(d.tasks)+' concluídos':d.tasks.length+' ações propostas'}</h3><p class="muted sm">${pend(d.tasks.filter(a=>a.owner===0))} para ${name(s)} · ${pend(d.tasks.filter(a=>a.owner===1))} para Márcio em aberto</p>${progress(d.tasks.length-pend(d.tasks),d.tasks.length)}${btn('tab:2','Revisão em '+df(d.review),'right','link')}</section>
+ </div>
+ ${s.past?btn('history','Comparar com a primeira etapa','list','ghost full'):''}
+ <section class="panel stack"><div class="between wrap"><h3>Jornada de ${name(s)}</h3>${tag('Até '+df(end(s)),'calm','flag')}</div>${milestones(false)}</section>
+ </div>`;
+}
+function manager(){
+ return `${portal(false)}<div class="lbody stack">
+ <div class="between wrap"><div><div class="upper accent">Hoje · 18 de dezembro</div><h1 class="mt4">Período de experiência</h1></div>${btn('team','Equipe · '+team.length,'users')}</div>
+ <div class="pills">${stageNames.map((v,k)=>btn('group:'+k,`<strong>${team.filter(p=>stage(p)===k).length}</strong> <span>${v}</span>`,'','pill p'+k)).join('')}</div>
+ <div class="personbox"><div class="between wrap"><button class="row" data-cmd="team" aria-label="Trocar colaborador">${profile(s.full,`${s.sector} · ${cycle(s)}ª etapa · Dia ${s.day}`,s.ini)}${ic('down')}</button>${statusTag(s)}</div></div>${tabs(false)}
+ ${[overview,skills,()=>plan(false)][s.tab]()}
+ <section class="panel stack gap8">${!s.after?`<div class="between wrap">${btn('editFeedback','Editar devolutiva','edit','link')}${btn('preview','Ver prévia','eye','link')}</div>`:`<div class="between wrap">${btn('readonly','Devolutiva liberada','eye','link')}${btn('return','Ciência e retorno','talk','link')}</div>`}
+ <div class="between wrap private"><div><b class="inline">${ic('lock')} Parecer interno</b><p class="sm muted">Somente gestão e RH · ${esc(s.rec)}</p></div>${btn('private','Abrir parecer','','ghost')}</div><div class="between wrap">${btn('training','Treinamentos','book','link')}${btn('scheduleView','Prazos da etapa','clock','link')}</div></section>
+ </div>`;
+}
+function render(){
+ topBar.innerHTML=`<div class="wraparea topline"><div class="row"><span class="logo">QG</span><div><h1>Avaliação de experiência</h1><small class="muted">Central QG · Demonstração com dados fictícios</small></div></div>
+ <div class="segment" aria-label="Ver como">${seg('show:both','Lado a lado','both',show==='both')}${seg('show:person','Colaborador','phone',show==='person')}${seg('show:lead','Gestor','pc',show==='lead')}</div>
+ <div class="row gap6 tools">${btn('help','<span>Como testar</span>','book','textbutton','aria-label="Como testar"')}${btn('reset','<span>Reiniciar</span>','reset','smallbtn','aria-label="Reiniciar demonstração"')}</div></div>`;
+ panel.innerHTML=`<div class="wraparea"><section class="scene"><div class="row wrap gap8"><span class="upper muted">Simular</span><div class="segment">${seg('phase:0','Antes da conversa','',!s.after)}${seg('phase:1','Depois da conversa','',s.after)}</div></div>
+ <button class="simuser" data-cmd="switch"><span class="inline">${ic('user')} ${s.full} · ${s.sector}</span>${ic('down')}</button></section>
+ <div class="pair" data-show="${show}">
+ ${show!=='lead'?`<article class="person"><div class="cap"><span class="inline">${ic('phone')} Portal do colaborador</span><span class="micro">${s.after?'Feedback liberado':'Somente orientações'}</span></div><div class="window">${employee()}</div></article>`:''}
+ ${show!=='person'?`<article class="lead"><div class="cap"><span class="inline">${ic('pc')} Painel do gestor</span><span class="micro">${s.after?'Acompanhamento':'Rascunho privado'}</span></div><div class="window">${manager()}</div></article>`:''}
+ </div><footer class="foot">Protótipo interativo · 18 dez 2026 · Tudo fica nesta simulação até recarregar a página.</footer></div>`;
+}
+
+
+function error(msg){$('err').textContent=msg;return false}
+function teamDialog(simple=false){
+ const depts=['Todos',...new Set(team.map(p=>p.sector))],filters=['Todos',...stageNames];
+ const list=team.filter(p=>(sector==='Todos'||p.sector===sector)&&(filter==='Todos'||stageNames[stage(p)]===filter)).sort((a,b)=>next(a).localeCompare(next(b)));
+ modal(simple?'Escolher exemplo':'Agenda da equipe',`<p class="muted">${simple?'Abra um cenário fictício nas duas telas.':'Por data de conversa ou revisão. Selecione uma pessoa para abrir a ficha.'}</p>${simple?'':`<div class="duo">${choice('teamSector','Setor',depts,sector)}${choice('teamFilter','Etapa',filters,filter)}</div>`}<div class="panel flush">${list.map(p=>`<button type="button" data-cmd="person:${team.indexOf(p)}" class="whoRow ${p===s?'selected':''}">${profile(p.full,p.sector+' · '+cycle(p)+'ª etapa',p.ini)}<span class="sm muted">${p.after?'Revisão':'Conversa'} · ${df(next(p))}${p.after?'':' · '+p.time}</span>${statusTag(p)}</button>`).join('')||`<div class="note">Nenhuma pessoa nessa seleção. ${btn('team','Limpar filtros','','link')}</div>`}</div>`);
+}
+function schedule(){
+ modal('Agendar conversa',`<p class="muted">O novo horário aparece na jornada de ${name(s)}. Os prazos dos combinados acompanham a mudança até ${df(end(s))}.</p><div class="duo">${field('date','Data',s.date,'date',`min="${today}" max="${end(s)}"`)}${field('time','Horário',s.time,'time')}</div>${field('place','Local',s.place,'text','maxlength="90"')}`,'Salvar horário',v=>{
+ if(v.date<today||v.date>end(s))return error('Escolha uma data até o fim da etapa.');
+ const amt=(Date.parse(v.date)-Date.parse(s.date))/864e5;
+ const shift=d=>plus(d,amt)>end(s)?end(s):plus(d,amt)<v.date?v.date:plus(d,amt);
+ s.draft.review=shift(s.draft.review);s.draft.tasks.forEach(t=>t.date=shift(t.date));Object.assign(s,v);return 'Horário atualizado nos dois portais.';
+ });
+}
+function criterion(i){
+ const d=data(),[title,expect]=criteria[i],current=d.rates[i];
+ const header=`<p class="soft">${expect}</p>${s.past?tag('Primeira etapa · '+levels[s.past.rates[i]],'calm'):''}`;
+ const linked=d.tasks.filter(t=>t.k===i);
+ const related=linked.length?`<div><b>Ações relacionadas</b>${linked.map(t=>mini(esc(t.title),owner(t)+' · '+df(t.date),'target')).join('')}</div>`:'';
+ if(s.after)return modal(title,header+levelsTag(current)+lines(d.notes[i]||'Sem exemplo registrado.')+related+btn('tab:2','Abrir combinados','right'));
+ modal(title,header+choice('level','Nível observado',levels,levels[current])+area('example','Exemplo do turno · obrigatório para Regular e Insatisfatório',d.notes[i])+`<label class="tick"><input type="checkbox" name="add"> Criar um combinado a partir deste critério</label>`+related,'Salvar',v=>{
+ let j=levels.indexOf(v.level);
+ if(important(j)&&!v.example)return error('Descreva uma situação concreta que observou no turno.');
+ d.rates[i]=j;d.notes[i]=v.example;
+ if(v.add){render();editTask(-1,i);return false}
+ return 'Competência atualizada no rascunho.';
+ });
+}
+function editTask(i,k=8){
+ const d=s.draft,old=d.tasks[i];
+ const suggestions=['Revisar os horários da próxima escala','Repassar a lista de equipamentos de proteção','Revisar a passagem de turno com um colega','Demonstrar a rotina e repetir com supervisão','Conferir a lista de fechamento com o líder','Praticar a inspeção dos equipamentos','Revisar a sequência da troca de turno','Identificar a próxima tarefa sem lembrete','Conferir os locais de guarda com o líder','Revisar a divisão das tarefas do setor'];
+ const t=old||{title:suggestions[k],owner:0,date:d.review,k};
+ modal(old?'Editar combinado':'Novo combinado',`${choice('criterion','Competência',criteria.map(c=>c[0]),criteria[t.k][0])}<div id="exampleHelp" class="soft sm">${esc(d.notes[t.k]||criteria[t.k][1])}</div>${area('title','O que precisa ser feito?',t.title,true)}<div class="duo">${choice('who','Responsável',[s.full,'Márcio · gestor'],t.owner?'Márcio · gestor':s.full)}${field('date','Prazo',t.date,'date',`min="${s.date}" max="${d.review}"`)}</div><p class="muted">Revisão do plano em ${df(d.review)}.</p>${old?btn('remove:'+i,'Excluir este combinado','x','link danger'):''}`,'Salvar combinado',v=>{
+ if(v.date<s.date||v.date>d.review)return error('Defina o prazo entre a conversa e a revisão.');
+ const obj={title:v.title,date:v.date,k:criteria.findIndex(c=>c[0]===v.criterion),owner:v.who===s.full?0:1,done:false};
+ if(old)d.tasks[i]=obj;else d.tasks.push(obj);
+ s.tab=2;return 'Combinado salvo no plano da conversa.';
+ });
+}
+function reviewDate(){
+ modal('Revisar o plano',`${field('date','Data da revisão',s.draft.review,'date',`min="${s.date}" max="${end(s)}"`)}<p>A revisão deve acontecer depois das ações e até ${df(end(s))}.</p>`,'Atualizar data',v=>{
+ if(v.date>end(s)||s.draft.tasks.some(t=>t.date>v.date)||v.date<s.date)return error('Ajuste os prazos das ações ou escolha outra data até o fim da etapa.');
+ s.draft.review=v.date;return 'Data da revisão atualizada.';
+ });
+}
+function editFeedback(){
+ const d=s.draft;
+ modal('Editar devolutiva',`<p class="muted">Use exemplos do trabalho e explique como o líder vai ajudar.</p>${area('strength','Pontos fortes',d.strength,true)}${area('improve','O que melhorar',d.improve,true)}${area('action','Como vamos praticar',d.action,true)}`,'Salvar rascunho',v=>{Object.assign(d,v);return 'Devolutiva salva no rascunho.'});
+}
+function preview(){
+ const d=s.draft,problem=invalid(d),future=s.date>today;
+ const footer=problem?`<div class="soft warn">${esc(problem)}</div>${btn(problem.startsWith('Registre')?'tab:1':'tab:2','Voltar à ficha','edit')}`:future?`<p class="soft warn">A conversa está marcada para ${df(s.date)}. Se ela foi antecipada, atualize a data.</p>${btn('schedule','Reagendar','date')}`:`<label class="tick soft"><input type="checkbox" name="met" required> Confirmo que conversei pessoalmente com ${name(s)} sobre esta avaliação e os combinados.</label>`;
+ modal('Prévia do colaborador',`<div class="note sm">Confira o que ${name(s)} verá. O parecer interno fica fora da devolutiva.</div>${feedback(d,true)}${footer}`,problem||future?'':'Liberar feedback',v=>{
+ if(!v.met||invalid(s.draft)||s.date>today)return error('Confirme a conversa presencial para liberar.');
+ s.pub=clone(s.draft);s.pub.schedule={date:s.date,time:s.time,place:s.place};s.tempDate=null;s.after=true;s.ack=false;s.comment='';s.kind='Comentário';s.leaderReply='';s.support='';s.doneReview=false;s.reviewText='';s.view=1;s.tab=0;s.released=true;picked=-1;
+ return 'Feedback disponível no portal de '+name(s)+'.';
+ });
+}
+function history(){
+ const past=s.past,d=s.pub;
+ if(!past)return;
+ modal('Evolução por competência',`<p class="muted">Etapas de 45 e 90 dias · ${s.full}</p><div class="soft"><b>Da última conversa</b>${past.tasks.map(t=>`<div class="row mt8">${ic('check')}${t}</div>`).join('')}<p class="mt8">${past.review}</p></div>
+ <div class="history"><div><b>Competência</b><b>1ª etapa</b><b>${s.after?'2ª etapa':'Próxima'}</b></div>${criteria.map((c,i)=>`<div><span>${c[0]}</span>${levelsTag(past.rates[i])}${s.after?levelsTag(d.rates[i]):'Aguardando'}</div>`).join('')}</div><p class="muted">“Não observado” indica que faltou oportunidade de acompanhar a atividade.</p>`);
+}
+function privateRec(){
+ modal('Parecer interno',`<div class="note row">${ic('lock')}<div>Somente gestão e RH. Este parecer fica separado do feedback. Nenhuma decisão é tomada a partir de uma média.</div></div>${choice('rec','Recomendação ao RH',cycle(s)===1?['A definir','Efetivar','Prorrogar a experiência','Encerrar','Analisar com o RH']:['A definir','Efetivar','Encerrar','Analisar com o RH'],s.rec)}${area('privateText','Fundamentos e próximos passos internos',s.privateText)}<p class="muted">A simulação não altera o contrato de trabalho.</p>`,'Salvar parecer',v=>{if(v.rec!=='A definir'&&!v.privateText)return error('Registre os motivos da recomendação.');Object.assign(s,v);return 'Parecer salvo apenas no painel do gestor.'});
+}
+function training(){
+ if(!s.training)s.training=[true,true,false];
+ const items=['Integração ao setor','Segurança e equipamentos de proteção','Conferência de fim de turno'];
+ modal('Treinamentos da etapa',`<p class="muted">Marque o que a liderança já demonstrou a ${name(s)}.</p>${items.map((v,i)=>`<label class="tick note"><input type="checkbox" name="t${i}" ${s.training[i]?'checked':''}>${v}</label>`).join('')}${!s.after?'<label class="tick"><input type="checkbox" name="practice"> Criar combinado para praticar a conferência final</label>':''}`,'Salvar',v=>{s.training=items.map((_,i)=>!!v['t'+i]);if(v.practice){render();editTask(-1,4);return false}return 'Treinamentos atualizados.'});
+}
+
+
+function response(key,title,label,who,base=''){
+ modal(title,base+area('v',label,s[key],true)+`<p class="muted">Visível para ${who} nesta simulação.</p>`,'Salvar',v=>{
+ if(key==='ask'&&v.v!==s.ask)s.answer='';
+ s[key]=v.v;return 'Mensagem disponível para '+who+'.';
+ });
+}
+function changePhase(after){
+ if(after===s.after)return;
+ if(after){
+ s.tempDate={date:s.date,time:s.time,place:s.place};
+ Object.assign(s,s.pub.schedule);
+ }else if(s.tempDate){Object.assign(s,s.tempDate);s.tempDate=null}
+ s.after=after;s.tab=0;s.view=0;picked=-1;
+ toast(after?(s.released?'Exibindo a última versão liberada.':'Exemplo após a conversa. O rascunho continua salvo em “Antes”.'):'Simulação antes da conversa. Edições ficam no rascunho.');
+}
+function run(cmd){
+ const [a,b,c]=cmd.split(':'),i=Number(b),k=Number(c);
+ const close=()=>{if(pop.open)pop.close()};
+ const nav=()=>{close();render();window.scrollTo(0,0)};
+ const refresh=msg=>{close();render();if(msg)toast(msg)};
+ switch(a){
+ case 'show':show=b;return nav();
+ case 'phase':changePhase(!!i);return nav();
+ case 'tab':case 'view':s[a]=i;picked=-1;close();render();
+ if(window.innerWidth<881&&show==='both')document.querySelector(a==='view'?'.person':'.lead')?.scrollIntoView({block:'start'});
+ return;
+ case 'sendForm':return $('dialogform').onsubmit({preventDefault(){}});
+ case 'close':return close();
+ case 'pick':picked=i;return refresh();
+ case 'switch':case 'team':case 'group':filter=a==='group'?stageNames[i]:'Todos';sector='Todos';return teamDialog(a==='switch');
+ case 'person':s=team[i];picked=-1;return nav();
+ case 'schedule':return schedule();
+ case 'scheduleView':return modal('Datas da etapa',`<p>${s.full} · Admissão em ${df(day(s,1))}</p>${milestones(false)}<div class="note sm">A segunda etapa aparece quando há prorrogação registrada. A decisão é da gestão e do RH.</div>`);
+ case 'guide':return modal('O que esperam de mim?',guide());
+ case 'training':return training();
+ case 'history':return history();
+ case 'adapt':return modal('Conversa de adaptação',`<p class="muted">${s.full} · 15º dia · ${df(day(s,15))} · Gestão</p>${area('v','O que já aprendeu e em que precisa de apoio?',s.adapt,true)}`,'Salvar registro',v=>{s.adapt=v.v;return 'Conversa registrada na jornada.'});
+ case 'criterion':return criterion(i);
+ case 'editTask':return editTask(i,c===undefined?8:k);
+ case 'remove':return modal('Excluir combinado?',lines(s.draft.tasks[i].title),'Excluir',()=>{s.draft.tasks.splice(i,1);return 'Combinado removido do rascunho.'});
+ case 'reviewDate':return reviewDate();
+ case 'editFeedback':return editFeedback();
+ case 'private':return privateRec();
+ case 'preview':return preview();
+ case 'readonly':return modal('Feedback de '+name(s),feedback(s.pub,true));
+ case 'feedback':return modal('Feedback de '+name(s),feedback(s.pub));
+ case 'ack':return modal('Confirmar ciência',`<p>Você confirma que leu o feedback de ${df(s.date)}. Mesmo se discordar, pode registrar sua versão ou solicitar correção.</p><label class="tick soft"><input type="checkbox" name="read" required> Li a devolutiva e os combinados.</label>`,'Confirmar ciência',v=>{if(!v.read)return error('Confirme a leitura.');s.ack=true;s.view=2;return 'Leitura confirmada. Acompanhe suas ações.'});
+ case 'comment':return modal('Retorno ao gestor',choice('kind','Tipo de retorno',['Comentário','Pedido de correção','Discordância'],s.kind)+area('comment','O que gostaria de registrar?',s.comment,true)+'<p>Seu retorno ficará junto da avaliação. Você pode comentar antes ou depois de confirmar a leitura.</p>','Registrar retorno',v=>{if(s.comment!==v.comment||s.kind!==v.kind)s.leaderReply='';Object.assign(s,v);return 'Retorno disponível para Márcio.'});
+ case 'answerFeedback':return response('leaderReply','Responder ao retorno','Resposta a '+name(s),name(s),`<div class="note">${lines(s.comment)}</div>`);
+ case 'ask':return response('ask','Preparar a conversa','O que quer perguntar ao líder?','Márcio','<p>Por exemplo, onde devo guardar os materiais depois da limpeza?</p>');
+ case 'answerAsk':return response('answer','Responder à dúvida','Sua orientação',name(s),`<div class="note">${lines(s.ask)}</div>`);
+ case 'support':return response('support','Pedir apoio','O que está dificultando sua tarefa?','Márcio');
+ case 'return':return modal('Retorno de '+name(s),tag(s.ack?'Ciência confirmada':'Leitura pendente',s.ack?'good':'warn')+(replyBox(false)||'<p>Ainda não há comentário sobre a avaliação.</p>')+dialogThread(false)+(s.support?`<div class="note"><b>Pedido de apoio</b>${lines(s.support)}</div>`:'')+btn('tab:2','Acompanhar combinados','list'));
+ case 'task':{
+ const task=s.pub.tasks[i];if(!task||!s.after)return;
+ task.done=!task.done;if(!task.done){s.doneReview=false}
+ return refresh(task.done?'Ação de '+owner(task)+' concluída.':'Ação reaberta.');
+ }
+ case 'review':return modal('Revisão dos combinados',`<p>${stats(s.pub.tasks)} ações concluídas · Revisão prevista para ${df(s.pub.review)}.</p>${s.support?`<div class="note">${lines(s.support)}</div>`:''}${area('v','Orientação compartilhada com '+name(s),s.reviewText,true)}<label class="tick"><input type="checkbox" name="done" ${s.doneReview?'checked':''} ${pend(s.pub.tasks)?'disabled':''}> Revisão concluída com ${name(s)}</label>${pend(s.pub.tasks)?'<p class="muted">Enquanto houver ações em aberto, salve uma orientação. Conclua a revisão quando as ações terminarem.</p>':''}`,'Salvar',v=>{s.reviewText=v.v;s.doneReview=!!v.done&&!pend(s.pub.tasks);return 'Orientação disponível nas duas telas.'});
+ case 'help':return modal('Como testar em dois minutos',`<div class="stack">${mini('1. Escolha Lucas · Antes da conversa','Use Lado a lado para ver o que cada pessoa recebe. No celular, alterne entre Gestor e Colaborador.','both')}${mini('2. Abra Competências','Edite Organização e higiene, marque a opção de criar um combinado e escolha a pessoa responsável.','edit')}${mini('3. Veja a prévia e libere','Confirme a conversa presencial simulada. A ficha do colaborador muda na hora. O parecer interno continua na gestão.','eye')}${mini('4. Registre a leitura e acompanhe','Envie um comentário, marque uma ação por perfil e compare as duas etapas no exemplo de Caio.','check')}</div><div class="note">Os botões Antes e Depois alternam cenários. A prévia é o caminho para liberar as suas edições. Os dados são fictícios e serão descartados ao recarregar a página.</div>${btn('example','Abrir exemplo de Lucas','arrow','action')}`);
+ case 'example':s=team[0];changePhase(false);s.tab=s.view=0;show=window.innerWidth>880?'both':'lead';return nav();
+ case 'reset':return modal('Reiniciar demonstração?',`<p>As alterações feitas nos quatro exemplos serão descartadas.</p>`,'Reiniciar',()=>{team=initial.map((_,idx)=>make(idx));s=team[0];picked=-1;window.scrollTo(0,0);return 'Exemplos restaurados.'});
+ }
+}
+if(window.self!==window.top)document.documentElement.classList.add('embedded');
+document.addEventListener('click',e=>{const trigger=e.target.closest('[data-cmd]');if(trigger&&!trigger.disabled){e.preventDefault();run(trigger.dataset.cmd)}});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.rate!==undefined){
+ const i=+t.dataset.rate,j=+t.value,prev=s.draft.rates[i];
+ s.draft.rates[i]=j;
+ if((prev===4)!==(j===4)||important(j)&&!important(prev))s.draft.notes[i]='';
+ render();if(important(j)&&!s.draft.notes[i])criterion(i);
+ else toast('Nível atualizado no rascunho.');return;
+ }
+ if(t.name==='teamSector'||t.name==='teamFilter'){if(t.name==='teamSector')sector=t.value;else filter=t.value;teamDialog()}
+ if(t.name==='criterion'&&$('exampleHelp'))$('exampleHelp').textContent=s.draft.notes[t.selectedIndex]||criteria[t.selectedIndex][1];
+});
+pop.addEventListener('click',e=>{if(e.target===pop){const r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()}});
+render();
+
+})();
+</script></body></html>
